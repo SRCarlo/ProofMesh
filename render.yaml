@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: proofmesh-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn proofmesh.app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: PROOFMESH_OPERATOR_TOKEN
+        sync: false
+      - key: PROOFMESH_DELAY
+        value: "0.65"

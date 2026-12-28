@@ -1,0 +1,17 @@
+{
+  "name": "Campus Innovation Day",
+  "slots": ["09:00–10:00", "10:00–11:00", "11:00–12:00", "13:00–14:00"],
+  "rooms": [
+    {"id":"R1","name":"Innovation Hall","capacity":80,"equipment":["projector","audio"],"available":[0,1,2,3]},
+    {"id":"R2","name":"Maker Lab","capacity":32,"equipment":["computers","projector"],"available":[0,1,3]},
+    {"id":"R3","name":"Studio 3","capacity":24,"equipment":["projector","whiteboard"],"available":[0,1,2,3]}
+  ],
+  "sessions": [
+    {"id":"S1","name":"Opening keynote","attendance":65,"equipment":["audio"],"group":"everyone","allowed":[0]},
+    {"id":"S2","name":"Python prototyping","attendance":28,"equipment":["computers"],"group":"builders","allowed":[1,2,3]},
+    {"id":"S3","name":"Design critique","attendance":20,"equipment":["whiteboard"],"group":"designers","allowed":[1,2,3]},
+    {"id":"S4","name":"Demo rehearsal","attendance":27,"equipment":["projector"],"group":"builders","allowed":[1,2,3]},
+    {"id":"S5","name":"Pitch feedback","attendance":18,"equipment":["whiteboard"],"group":"designers","allowed":[1,2,3]},
+    {"id":"S6","name":"Final showcase","attendance":72,"equipment":["audio"],"group":"everyone","allowed":[3]}
+  ]
+}

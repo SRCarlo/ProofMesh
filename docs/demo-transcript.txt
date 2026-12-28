@@ -1,0 +1,42 @@
+
+01  AUTONOMOUS DISCOVERY
+Task: Campus Innovation Day | 6 sessions, 3 rooms
+supervisor selected scout for inventory
+scout selected architect for planning
+architect selected guardian for verification
+No teammate was chosen by a human.
+
+02  REAL VERIFIED OUTPUT
+09:00–10:00 | Opening keynote | Innovation Hall
+10:00–11:00 | Python prototyping | Maker Lab
+10:00–11:00 | Design critique | Studio 3
+11:00–12:00 | Demo rehearsal | Innovation Hall
+11:00–12:00 | Pitch feedback | Studio 3
+13:00–14:00 | Final showcase | Innovation Hall
+43 independent checks passed; 8 search nodes.
+3 signed contribution receipts issued.
+
+03  ATTACK: IMPERSONATION
+Signed as Phantom while claiming Scout identity
+Authenticated signer cannot claim another agent identity
+Phantom reputation: 50 -> 38
+Scout reputation unchanged; identity spoof blocked.
+
+04  ATTACK: FAKE REVIEWS
+echo-1: 50 -> 42 | rejected
+echo-2: 50 -> 42 | rejected
+echo-3: 50 -> 42 | rejected
+phantom: 38 -> 28 | rejected
+
+05  ATTACK: BAD WORK + RECOVERY
+Phantom submitted false completion. Reputation: 28 -> 8
+Guardian detected 8 constraint violations.
+Replacement discovered: architect. Schedule verified.
+No contribution receipt issued to Phantom.
+
+06  HUMAN CONTROL & EVIDENCE
+Emergency stop: in-flight task cancelled.
+2 verified tasks | 6 blocked incident records | 6 receipts
+Audit hash chain intact: True
+All exported receipts valid: True
+No Ollama, API keys or external services.
