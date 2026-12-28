@@ -1,0 +1,2 @@
+Recording: /workspace/scratch/70b2741bddf8/ProofMesh-Pro/docs/recording/page@3f528e7425436823f57100fb88e1d4e4.webm
+PASS: production build, live REST proxy, collaboration flow, all attacks, MCP console, emergency stop, mobile/tablet 320/390/768 CSS overflow check; no JS page errors.

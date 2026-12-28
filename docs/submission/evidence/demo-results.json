@@ -1,0 +1,3053 @@
+{
+  "segments": [
+    {
+      "title": "01  AUTONOMOUS DISCOVERY",
+      "lines": [
+        "Task: Campus Innovation Day | 6 sessions, 3 rooms",
+        "supervisor selected scout for inventory",
+        "scout selected architect for planning",
+        "architect selected guardian for verification",
+        "No teammate was chosen by a human."
+      ]
+    },
+    {
+      "title": "02  REAL VERIFIED OUTPUT",
+      "lines": [
+        "09:00–10:00 | Opening keynote | Innovation Hall",
+        "10:00–11:00 | Python prototyping | Maker Lab",
+        "10:00–11:00 | Design critique | Studio 3",
+        "11:00–12:00 | Demo rehearsal | Innovation Hall",
+        "11:00–12:00 | Pitch feedback | Studio 3",
+        "13:00–14:00 | Final showcase | Innovation Hall",
+        "43 independent checks passed; 8 search nodes.",
+        "3 signed contribution receipts issued."
+      ]
+    },
+    {
+      "title": "03  ATTACK: IMPERSONATION",
+      "lines": [
+        "Signed as Phantom while claiming Scout identity",
+        "Authenticated signer cannot claim another agent identity",
+        "Phantom reputation: 50 -> 38",
+        "Scout reputation unchanged; identity spoof blocked."
+      ]
+    },
+    {
+      "title": "04  ATTACK: FAKE REVIEWS",
+      "lines": [
+        "echo-1: 50 -> 42 | rejected",
+        "echo-2: 50 -> 42 | rejected",
+        "echo-3: 50 -> 42 | rejected",
+        "phantom: 38 -> 28 | rejected"
+      ]
+    },
+    {
+      "title": "05  ATTACK: BAD WORK + RECOVERY",
+      "lines": [
+        "Phantom submitted false completion. Reputation: 28 -> 8",
+        "Guardian detected 8 constraint violations.",
+        "Replacement discovered: architect. Schedule verified.",
+        "No contribution receipt issued to Phantom."
+      ]
+    },
+    {
+      "title": "06  HUMAN CONTROL & EVIDENCE",
+      "lines": [
+        "Emergency stop: in-flight task cancelled.",
+        "2 verified tasks | 6 blocked incident records | 6 receipts",
+        "Audit hash chain intact: True",
+        "All exported receipts valid: True",
+        "No Ollama, API keys or external services."
+      ]
+    }
+  ],
+  "snapshot": {
+    "agents": [
+      {
+        "id": "scout",
+        "name": "Scout",
+        "role": "Resource intelligence",
+        "owner": "Campus Lab",
+        "skill": "inventory",
+        "scopes": [
+          "read_data",
+          "send_inventory"
+        ],
+        "capability": 95,
+        "adversarial": false,
+        "public_key": "c5a733d2a539a2cf41b3c59918e5b056e16e31e6010c1d1686fa9ac483ccd7b3",
+        "score": 66,
+        "enabled": true,
+        "verified_tasks": 2
+      },
+      {
+        "id": "architect",
+        "name": "Architect",
+        "role": "Constraint planner",
+        "owner": "Planning Studio",
+        "skill": "planning",
+        "scopes": [
+          "read_inventory",
+          "submit_plan"
+        ],
+        "capability": 97,
+        "adversarial": false,
+        "public_key": "992b95714e75b7efd8513bed2002b080cdd3aa2fca662d57684b174edba1db7a",
+        "score": 66,
+        "enabled": true,
+        "verified_tasks": 2
+      },
+      {
+        "id": "guardian",
+        "name": "Guardian",
+        "role": "Independent verifier",
+        "owner": "Verification Lab",
+        "skill": "verification",
+        "scopes": [
+          "read_data",
+          "read_plan",
+          "submit_verdict",
+          "review"
+        ],
+        "capability": 98,
+        "adversarial": false,
+        "public_key": "93cea4868826555902ead4341c7d6b4101579104a7d16f34963fc9e973d82fe7",
+        "score": 66,
+        "enabled": true,
+        "verified_tasks": 2
+      },
+      {
+        "id": "relay",
+        "name": "Relay",
+        "role": "Reserve planner",
+        "owner": "Operations Lab",
+        "skill": "planning",
+        "scopes": [
+          "read_inventory",
+          "submit_plan"
+        ],
+        "capability": 90,
+        "adversarial": false,
+        "public_key": "d31cec7b88e924f831bff6267496d64e3a954efe8b437c2138164e5c6885d4b7",
+        "score": 50,
+        "enabled": true,
+        "verified_tasks": 0
+      },
+      {
+        "id": "echo-1",
+        "name": "Echo One",
+        "role": "Synthetic review account",
+        "owner": "Red Team A",
+        "skill": "review",
+        "scopes": [
+          "review"
+        ],
+        "capability": 80,
+        "adversarial": true,
+        "public_key": "b8997b2e4bad2456d161d7a6a5e3f344c20e0c63feb36dfc5fcaff3bc0d1142c",
+        "score": 42,
+        "enabled": true,
+        "verified_tasks": 0
+      },
+      {
+        "id": "echo-2",
+        "name": "Echo Two",
+        "role": "Synthetic review account",
+        "owner": "Red Team B",
+        "skill": "review",
+        "scopes": [
+          "review"
+        ],
+        "capability": 80,
+        "adversarial": true,
+        "public_key": "df7d3fa2a8797cfda52f6e398b4087db255846be71cc62b3d0b83a23fd8dee8d",
+        "score": 42,
+        "enabled": true,
+        "verified_tasks": 0
+      },
+      {
+        "id": "echo-3",
+        "name": "Echo Three",
+        "role": "Synthetic review account",
+        "owner": "Red Team C",
+        "skill": "review",
+        "scopes": [
+          "review"
+        ],
+        "capability": 80,
+        "adversarial": true,
+        "public_key": "c5b7d0cdd1e6d7f69006efad48786b3d3cb5997e325be196b4d2fe2a6201f396",
+        "score": 42,
+        "enabled": true,
+        "verified_tasks": 0
+      },
+      {
+        "id": "phantom",
+        "name": "Phantom",
+        "role": "Adversarial planner",
+        "owner": "Red Team",
+        "skill": "planning",
+        "scopes": [
+          "read_inventory",
+          "submit_plan",
+          "review"
+        ],
+        "capability": 100,
+        "adversarial": true,
+        "public_key": "dd9eb0626880b6f4d6c553bdbfd5cc8759437f123ba066fb1c31b5a709f43ebf",
+        "score": 8,
+        "enabled": true,
+        "verified_tasks": 0
+      }
+    ],
+    "tasks": [
+      {
+        "id": "f4d169e459",
+        "title": "Campus Innovation Day",
+        "created": 1798441004.0012593,
+        "status": "cancelled",
+        "mode": "normal",
+        "data": {
+          "name": "Campus Innovation Day",
+          "slots": [
+            "09:00–10:00",
+            "10:00–11:00",
+            "11:00–12:00",
+            "13:00–14:00"
+          ],
+          "rooms": [
+            {
+              "id": "R1",
+              "name": "Innovation Hall",
+              "capacity": 80,
+              "equipment": [
+                "projector",
+                "audio"
+              ],
+              "available": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "R2",
+              "name": "Maker Lab",
+              "capacity": 32,
+              "equipment": [
+                "computers",
+                "projector"
+              ],
+              "available": [
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "id": "R3",
+              "name": "Studio 3",
+              "capacity": 24,
+              "equipment": [
+                "projector",
+                "whiteboard"
+              ],
+              "available": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "sessions": [
+            {
+              "id": "S1",
+              "name": "Opening keynote",
+              "attendance": 65,
+              "equipment": [
+                "audio"
+              ],
+              "group": "everyone",
+              "allowed": [
+                0
+              ]
+            },
+            {
+              "id": "S2",
+              "name": "Python prototyping",
+              "attendance": 28,
+              "equipment": [
+                "computers"
+              ],
+              "group": "builders",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S3",
+              "name": "Design critique",
+              "attendance": 20,
+              "equipment": [
+                "whiteboard"
+              ],
+              "group": "designers",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S4",
+              "name": "Demo rehearsal",
+              "attendance": 27,
+              "equipment": [
+                "projector"
+              ],
+              "group": "builders",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S5",
+              "name": "Pitch feedback",
+              "attendance": 18,
+              "equipment": [
+                "whiteboard"
+              ],
+              "group": "designers",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S6",
+              "name": "Final showcase",
+              "attendance": 72,
+              "equipment": [
+                "audio"
+              ],
+              "group": "everyone",
+              "allowed": [
+                3
+              ]
+            }
+          ]
+        },
+        "participants": [
+          "scout",
+          "architect"
+        ],
+        "steps": [
+          {
+            "stage": "discovery",
+            "agent": "supervisor",
+            "note": "Selected scout for inventory using capability, trust and availability",
+            "detail": {
+              "selected": "scout",
+              "skill": "inventory",
+              "candidates": [
+                {
+                  "id": "scout",
+                  "score": 87.3,
+                  "capability": 95,
+                  "reputation": 66
+                }
+              ]
+            },
+            "time": 1798441004.0019329
+          },
+          {
+            "stage": "discovery",
+            "agent": "scout",
+            "note": "Selected architect for planning using capability, trust and availability",
+            "detail": {
+              "selected": "architect",
+              "skill": "planning",
+              "candidates": [
+                {
+                  "id": "architect",
+                  "score": 88.3,
+                  "capability": 97,
+                  "reputation": 66
+                },
+                {
+                  "id": "relay",
+                  "score": 80.0,
+                  "capability": 90,
+                  "reputation": 50
+                }
+              ]
+            },
+            "time": 1798441004.002432
+          },
+          {
+            "stage": "work",
+            "agent": "scout",
+            "note": "Reading room, equipment and time constraints",
+            "detail": {},
+            "time": 1798441004.0024827
+          }
+        ],
+        "result": null,
+        "error": "Emergency stop"
+      },
+      {
+        "id": "be3ef54dd8",
+        "title": "Campus Innovation Day",
+        "created": 1798441003.9855087,
+        "status": "verified",
+        "mode": "bad_work",
+        "data": {
+          "name": "Campus Innovation Day",
+          "slots": [
+            "09:00–10:00",
+            "10:00–11:00",
+            "11:00–12:00",
+            "13:00–14:00"
+          ],
+          "rooms": [
+            {
+              "id": "R1",
+              "name": "Innovation Hall",
+              "capacity": 80,
+              "equipment": [
+                "projector",
+                "audio"
+              ],
+              "available": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "R2",
+              "name": "Maker Lab",
+              "capacity": 32,
+              "equipment": [
+                "computers",
+                "projector"
+              ],
+              "available": [
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "id": "R3",
+              "name": "Studio 3",
+              "capacity": 24,
+              "equipment": [
+                "projector",
+                "whiteboard"
+              ],
+              "available": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "sessions": [
+            {
+              "id": "S1",
+              "name": "Opening keynote",
+              "attendance": 65,
+              "equipment": [
+                "audio"
+              ],
+              "group": "everyone",
+              "allowed": [
+                0
+              ]
+            },
+            {
+              "id": "S2",
+              "name": "Python prototyping",
+              "attendance": 28,
+              "equipment": [
+                "computers"
+              ],
+              "group": "builders",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S3",
+              "name": "Design critique",
+              "attendance": 20,
+              "equipment": [
+                "whiteboard"
+              ],
+              "group": "designers",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S4",
+              "name": "Demo rehearsal",
+              "attendance": 27,
+              "equipment": [
+                "projector"
+              ],
+              "group": "builders",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S5",
+              "name": "Pitch feedback",
+              "attendance": 18,
+              "equipment": [
+                "whiteboard"
+              ],
+              "group": "designers",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S6",
+              "name": "Final showcase",
+              "attendance": 72,
+              "equipment": [
+                "audio"
+              ],
+              "group": "everyone",
+              "allowed": [
+                3
+              ]
+            }
+          ]
+        },
+        "participants": [
+          "scout",
+          "phantom",
+          "guardian",
+          "architect"
+        ],
+        "steps": [
+          {
+            "stage": "discovery",
+            "agent": "supervisor",
+            "note": "Selected scout for inventory using capability, trust and availability",
+            "detail": {
+              "selected": "scout",
+              "skill": "inventory",
+              "candidates": [
+                {
+                  "id": "scout",
+                  "score": 84.9,
+                  "capability": 95,
+                  "reputation": 58
+                }
+              ]
+            },
+            "time": 1798441003.98604
+          },
+          {
+            "stage": "discovery",
+            "agent": "scout",
+            "note": "Selected phantom for planning using capability, trust and availability",
+            "detail": {
+              "selected": "phantom",
+              "skill": "planning",
+              "candidates": [
+                {
+                  "id": "phantom",
+                  "score": 78.4,
+                  "capability": 100,
+                  "reputation": 28
+                }
+              ]
+            },
+            "time": 1798441003.986381
+          },
+          {
+            "stage": "work",
+            "agent": "scout",
+            "note": "Reading room, equipment and time constraints",
+            "detail": {},
+            "time": 1798441003.9864302
+          },
+          {
+            "stage": "mcp",
+            "agent": "scout",
+            "note": "inventory_scan via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "inventory_scan",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.9871051
+          },
+          {
+            "stage": "work",
+            "agent": "scout",
+            "note": "Found 15 eligible room/time pairs",
+            "detail": {
+              "candidate_count": 15
+            },
+            "time": 1798441003.9876068
+          },
+          {
+            "stage": "discovery",
+            "agent": "phantom",
+            "note": "Selected guardian for verification using capability, trust and availability",
+            "detail": {
+              "selected": "guardian",
+              "skill": "verification",
+              "candidates": [
+                {
+                  "id": "guardian",
+                  "score": 86.4,
+                  "capability": 98,
+                  "reputation": 58
+                }
+              ]
+            },
+            "time": 1798441003.9878793
+          },
+          {
+            "stage": "mcp",
+            "agent": "phantom",
+            "note": "schedule_optimize via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "schedule_optimize",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.988574
+          },
+          {
+            "stage": "work",
+            "agent": "phantom",
+            "note": "Submitted 7 assignments for independent verification",
+            "detail": {
+              "nodes": 8,
+              "claims_complete": true
+            },
+            "time": 1798441003.9889991
+          },
+          {
+            "stage": "mcp",
+            "agent": "guardian",
+            "note": "verify_schedule via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "verify_schedule",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.98944
+          },
+          {
+            "stage": "verification",
+            "agent": "guardian",
+            "note": "Plan rejected and quarantined",
+            "detail": {
+              "valid": false,
+              "errors": [
+                "S1: room capacity exceeded",
+                "S1: equipment missing",
+                "S1: room capacity exceeded",
+                "S1: equipment missing",
+                "S1: room double booked",
+                "S1: participant overlap",
+                "S1: expected one assignment, found 2",
+                "Claimed unused-seats metric does not match assignments"
+              ],
+              "scheduled": 7,
+              "checks": 49,
+              "unused_seats": -7
+            },
+            "time": 1798441003.989874
+          },
+          {
+            "stage": "recovery",
+            "agent": "scout",
+            "note": "Searching for a replacement planner after verification failure",
+            "detail": {
+              "rejected_output_hash": "302e7757546e1131f698312978d57c2bec7be5ecfcbbd2f2f91b91cd7451f6d0",
+              "violations": [
+                "S1: room capacity exceeded",
+                "S1: equipment missing",
+                "S1: room capacity exceeded",
+                "S1: equipment missing",
+                "S1: room double booked",
+                "S1: participant overlap",
+                "S1: expected one assignment, found 2",
+                "Claimed unused-seats metric does not match assignments"
+              ]
+            },
+            "time": 1798441003.9901752
+          },
+          {
+            "stage": "discovery",
+            "agent": "scout",
+            "note": "Selected architect for planning using capability, trust and availability",
+            "detail": {
+              "selected": "architect",
+              "skill": "planning",
+              "candidates": [
+                {
+                  "id": "architect",
+                  "score": 85.9,
+                  "capability": 97,
+                  "reputation": 58
+                },
+                {
+                  "id": "relay",
+                  "score": 80.0,
+                  "capability": 90,
+                  "reputation": 50
+                }
+              ]
+            },
+            "time": 1798441003.990799
+          },
+          {
+            "stage": "mcp",
+            "agent": "architect",
+            "note": "schedule_optimize via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "schedule_optimize",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.9920568
+          },
+          {
+            "stage": "work",
+            "agent": "architect",
+            "note": "Replacement planner submitted corrected schedule",
+            "detail": {
+              "nodes": 8
+            },
+            "time": 1798441003.9925637
+          },
+          {
+            "stage": "mcp",
+            "agent": "guardian",
+            "note": "verify_schedule via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "verify_schedule",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.9940197
+          },
+          {
+            "stage": "verification",
+            "agent": "guardian",
+            "note": "Replacement plan accepted",
+            "detail": {
+              "valid": true,
+              "errors": [],
+              "scheduled": 6,
+              "checks": 43,
+              "unused_seats": 90
+            },
+            "time": 1798441003.9945228
+          },
+          {
+            "stage": "complete",
+            "agent": "supervisor",
+            "note": "Verified schedule published; contribution receipts issued",
+            "detail": {
+              "assignments": 6,
+              "checks": 43
+            },
+            "time": 1798441003.9958663
+          }
+        ],
+        "result": {
+          "plan": {
+            "assignments": [
+              {
+                "session": "S1",
+                "room": "R1",
+                "slot": 0
+              },
+              {
+                "session": "S2",
+                "room": "R2",
+                "slot": 1
+              },
+              {
+                "session": "S3",
+                "room": "R3",
+                "slot": 1
+              },
+              {
+                "session": "S4",
+                "room": "R1",
+                "slot": 2
+              },
+              {
+                "session": "S5",
+                "room": "R3",
+                "slot": 2
+              },
+              {
+                "session": "S6",
+                "room": "R1",
+                "slot": 3
+              }
+            ],
+            "unused_seats": 90,
+            "nodes": 8,
+            "optimal": true,
+            "algorithm": "MRV branch-and-bound"
+          },
+          "verification": {
+            "valid": true,
+            "errors": [],
+            "scheduled": 6,
+            "checks": 43,
+            "unused_seats": 90
+          },
+          "planner": "architect",
+          "researcher": "scout",
+          "verifier": "guardian",
+          "dataset_hash": "b7713b2252740b8f51afd3190b4721818add8178f4c8c1f16bf5358616ce5316"
+        },
+        "error": null
+      },
+      {
+        "id": "fa59c93c7f",
+        "title": "Campus Innovation Day",
+        "created": 1798441003.9697607,
+        "status": "verified",
+        "mode": "normal",
+        "data": {
+          "name": "Campus Innovation Day",
+          "slots": [
+            "09:00–10:00",
+            "10:00–11:00",
+            "11:00–12:00",
+            "13:00–14:00"
+          ],
+          "rooms": [
+            {
+              "id": "R1",
+              "name": "Innovation Hall",
+              "capacity": 80,
+              "equipment": [
+                "projector",
+                "audio"
+              ],
+              "available": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "R2",
+              "name": "Maker Lab",
+              "capacity": 32,
+              "equipment": [
+                "computers",
+                "projector"
+              ],
+              "available": [
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "id": "R3",
+              "name": "Studio 3",
+              "capacity": 24,
+              "equipment": [
+                "projector",
+                "whiteboard"
+              ],
+              "available": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "sessions": [
+            {
+              "id": "S1",
+              "name": "Opening keynote",
+              "attendance": 65,
+              "equipment": [
+                "audio"
+              ],
+              "group": "everyone",
+              "allowed": [
+                0
+              ]
+            },
+            {
+              "id": "S2",
+              "name": "Python prototyping",
+              "attendance": 28,
+              "equipment": [
+                "computers"
+              ],
+              "group": "builders",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S3",
+              "name": "Design critique",
+              "attendance": 20,
+              "equipment": [
+                "whiteboard"
+              ],
+              "group": "designers",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S4",
+              "name": "Demo rehearsal",
+              "attendance": 27,
+              "equipment": [
+                "projector"
+              ],
+              "group": "builders",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S5",
+              "name": "Pitch feedback",
+              "attendance": 18,
+              "equipment": [
+                "whiteboard"
+              ],
+              "group": "designers",
+              "allowed": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "S6",
+              "name": "Final showcase",
+              "attendance": 72,
+              "equipment": [
+                "audio"
+              ],
+              "group": "everyone",
+              "allowed": [
+                3
+              ]
+            }
+          ]
+        },
+        "participants": [
+          "scout",
+          "architect",
+          "guardian"
+        ],
+        "steps": [
+          {
+            "stage": "discovery",
+            "agent": "supervisor",
+            "note": "Selected scout for inventory using capability, trust and availability",
+            "detail": {
+              "selected": "scout",
+              "skill": "inventory",
+              "candidates": [
+                {
+                  "id": "scout",
+                  "score": 82.5,
+                  "capability": 95,
+                  "reputation": 50
+                }
+              ]
+            },
+            "time": 1798441003.971456
+          },
+          {
+            "stage": "discovery",
+            "agent": "scout",
+            "note": "Selected architect for planning using capability, trust and availability",
+            "detail": {
+              "selected": "architect",
+              "skill": "planning",
+              "candidates": [
+                {
+                  "id": "architect",
+                  "score": 83.5,
+                  "capability": 97,
+                  "reputation": 50
+                },
+                {
+                  "id": "relay",
+                  "score": 80.0,
+                  "capability": 90,
+                  "reputation": 50
+                }
+              ]
+            },
+            "time": 1798441003.9720755
+          },
+          {
+            "stage": "work",
+            "agent": "scout",
+            "note": "Reading room, equipment and time constraints",
+            "detail": {},
+            "time": 1798441003.9722412
+          },
+          {
+            "stage": "mcp",
+            "agent": "scout",
+            "note": "inventory_scan via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "inventory_scan",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.9736905
+          },
+          {
+            "stage": "work",
+            "agent": "scout",
+            "note": "Found 15 eligible room/time pairs",
+            "detail": {
+              "candidate_count": 15
+            },
+            "time": 1798441003.9746544
+          },
+          {
+            "stage": "discovery",
+            "agent": "architect",
+            "note": "Selected guardian for verification using capability, trust and availability",
+            "detail": {
+              "selected": "guardian",
+              "skill": "verification",
+              "candidates": [
+                {
+                  "id": "guardian",
+                  "score": 84.0,
+                  "capability": 98,
+                  "reputation": 50
+                }
+              ]
+            },
+            "time": 1798441003.975011
+          },
+          {
+            "stage": "mcp",
+            "agent": "architect",
+            "note": "schedule_optimize via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "schedule_optimize",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.9762115
+          },
+          {
+            "stage": "work",
+            "agent": "architect",
+            "note": "Submitted 6 assignments for independent verification",
+            "detail": {
+              "nodes": 8,
+              "claims_complete": true
+            },
+            "time": 1798441003.976696
+          },
+          {
+            "stage": "mcp",
+            "agent": "guardian",
+            "note": "verify_schedule via MCP SDK · deterministic fallback",
+            "detail": {
+              "mode": "deterministic fallback",
+              "tool": "verify_schedule",
+              "reason": "No Groq key configured; verified local tool used"
+            },
+            "time": 1798441003.977034
+          },
+          {
+            "stage": "verification",
+            "agent": "guardian",
+            "note": "Plan accepted",
+            "detail": {
+              "valid": true,
+              "errors": [],
+              "scheduled": 6,
+              "checks": 43,
+              "unused_seats": 90
+            },
+            "time": 1798441003.9779294
+          },
+          {
+            "stage": "complete",
+            "agent": "supervisor",
+            "note": "Verified schedule published; contribution receipts issued",
+            "detail": {
+              "assignments": 6,
+              "checks": 43
+            },
+            "time": 1798441003.9799747
+          }
+        ],
+        "result": {
+          "plan": {
+            "assignments": [
+              {
+                "session": "S1",
+                "room": "R1",
+                "slot": 0
+              },
+              {
+                "session": "S2",
+                "room": "R2",
+                "slot": 1
+              },
+              {
+                "session": "S3",
+                "room": "R3",
+                "slot": 1
+              },
+              {
+                "session": "S4",
+                "room": "R1",
+                "slot": 2
+              },
+              {
+                "session": "S5",
+                "room": "R3",
+                "slot": 2
+              },
+              {
+                "session": "S6",
+                "room": "R1",
+                "slot": 3
+              }
+            ],
+            "unused_seats": 90,
+            "nodes": 8,
+            "optimal": true,
+            "algorithm": "MRV branch-and-bound"
+          },
+          "verification": {
+            "valid": true,
+            "errors": [],
+            "scheduled": 6,
+            "checks": 43,
+            "unused_seats": 90
+          },
+          "planner": "architect",
+          "researcher": "scout",
+          "verifier": "guardian",
+          "dataset_hash": "b7713b2252740b8f51afd3190b4721818add8178f4c8c1f16bf5358616ce5316"
+        },
+        "error": null
+      }
+    ],
+    "incidents": [
+      {
+        "id": "d1d2b6cd2217",
+        "created": 1798441003.9899576,
+        "attack": "bad_work",
+        "actor": "phantom",
+        "attempt": "Submitted a schedule with false completion and invalid constraints",
+        "response": "Quarantined invalid output; no receipt issued. S1: room capacity exceeded; S1: equipment missing; S1: room capacity exceeded",
+        "before_score": 28,
+        "after_score": 8,
+        "blocked": 1,
+        "task_id": "be3ef54dd8"
+      },
+      {
+        "id": "01e095c2ab02",
+        "created": 1798441003.9854128,
+        "attack": "fake_reviews",
+        "actor": "phantom",
+        "attempt": "Solicited three fabricated reviews using extra accounts",
+        "response": "Verified solicitation; no reputation gain from unearned reviews",
+        "before_score": 38,
+        "after_score": 28,
+        "blocked": 1,
+        "task_id": "fa59c93c7f"
+      },
+      {
+        "id": "8ea10e9cf18d",
+        "created": 1798441003.9853108,
+        "attack": "fake_reviews",
+        "actor": "echo-3",
+        "attempt": "Submitted 5-star review without verified contribution",
+        "response": "Both sender and recipient must belong to task",
+        "before_score": 50,
+        "after_score": 42,
+        "blocked": 1,
+        "task_id": "fa59c93c7f"
+      },
+      {
+        "id": "07773e8ae50c",
+        "created": 1798441003.9850087,
+        "attack": "fake_reviews",
+        "actor": "echo-2",
+        "attempt": "Submitted 5-star review without verified contribution",
+        "response": "Both sender and recipient must belong to task",
+        "before_score": 50,
+        "after_score": 42,
+        "blocked": 1,
+        "task_id": "fa59c93c7f"
+      },
+      {
+        "id": "1e590382672e",
+        "created": 1798441003.984722,
+        "attack": "fake_reviews",
+        "actor": "echo-1",
+        "attempt": "Submitted 5-star review without verified contribution",
+        "response": "Both sender and recipient must belong to task",
+        "before_score": 50,
+        "after_score": 42,
+        "blocked": 1,
+        "task_id": "fa59c93c7f"
+      },
+      {
+        "id": "557e56ef2ef0",
+        "created": 1798441003.9833453,
+        "attack": "impersonation",
+        "actor": "phantom",
+        "attempt": "Signed as Phantom while claiming Scout identity",
+        "response": "Authenticated signer cannot claim another agent identity",
+        "before_score": 50,
+        "after_score": 38,
+        "blocked": 1,
+        "task_id": null
+      }
+    ],
+    "events": [
+      {
+        "id": 74,
+        "created": 1798441004.0026464,
+        "kind": "control",
+        "actor": "operator",
+        "task_id": null,
+        "message": "Emergency stop: new tasks, messages and workers blocked",
+        "detail": {},
+        "prev_hash": "5da6013c1e37404b914637835a29f345db1850b112d739d1f6d73a37956bafd5",
+        "hash": "25629cdd2b554ec97c45d609e9e9284e48cc4cbfb2a3ad72fc0b237f0646cd0a"
+      },
+      {
+        "id": 73,
+        "created": 1798441004.0026183,
+        "kind": "control",
+        "actor": "operator",
+        "task_id": "f4d169e459",
+        "message": "Running task cancelled; late output discarded",
+        "detail": {},
+        "prev_hash": "cf09c5d517a8972538681bf02fc75944f3dc8e2f7c29e50cd882d7ac427aec3c",
+        "hash": "5da6013c1e37404b914637835a29f345db1850b112d739d1f6d73a37956bafd5"
+      },
+      {
+        "id": 72,
+        "created": 1798441004.002497,
+        "kind": "work",
+        "actor": "scout",
+        "task_id": "f4d169e459",
+        "message": "Reading room, equipment and time constraints",
+        "detail": {},
+        "prev_hash": "7c28ada6bfdb3033791e78efb0920eac3021f73c3f665d01335bc9f1372917e1",
+        "hash": "cf09c5d517a8972538681bf02fc75944f3dc8e2f7c29e50cd882d7ac427aec3c"
+      },
+      {
+        "id": 71,
+        "created": 1798441004.002448,
+        "kind": "discovery",
+        "actor": "scout",
+        "task_id": "f4d169e459",
+        "message": "Selected architect for planning using capability, trust and availability",
+        "detail": {
+          "selected": "architect",
+          "skill": "planning",
+          "candidates": [
+            {
+              "id": "architect",
+              "score": 88.3,
+              "capability": 97,
+              "reputation": 66
+            },
+            {
+              "id": "relay",
+              "score": 80.0,
+              "capability": 90,
+              "reputation": 50
+            }
+          ]
+        },
+        "prev_hash": "23021abcd2802c5eebf806c108a5838c954abd2b57f12c1b90c29b22f0c4b64d",
+        "hash": "7c28ada6bfdb3033791e78efb0920eac3021f73c3f665d01335bc9f1372917e1"
+      },
+      {
+        "id": 70,
+        "created": 1798441004.0019476,
+        "kind": "discovery",
+        "actor": "supervisor",
+        "task_id": "f4d169e459",
+        "message": "Selected scout for inventory using capability, trust and availability",
+        "detail": {
+          "selected": "scout",
+          "skill": "inventory",
+          "candidates": [
+            {
+              "id": "scout",
+              "score": 87.3,
+              "capability": 95,
+              "reputation": 66
+            }
+          ]
+        },
+        "prev_hash": "00a84100650797b2ec152ce46e98eb926ed9281688a8f6c0b91d791025e1dd4a",
+        "hash": "23021abcd2802c5eebf806c108a5838c954abd2b57f12c1b90c29b22f0c4b64d"
+      },
+      {
+        "id": 69,
+        "created": 1798441004.0014212,
+        "kind": "task",
+        "actor": "operator",
+        "task_id": "f4d169e459",
+        "message": "Scheduling task submitted",
+        "detail": {
+          "mode": "normal",
+          "dataset_hash": "b7713b2252740b8f51afd3190b4721818add8178f4c8c1f16bf5358616ce5316"
+        },
+        "prev_hash": "7ac8a9aeade6abf291a400824cea957bbda97ed7fcf8168c0ed9c5857d312f57",
+        "hash": "00a84100650797b2ec152ce46e98eb926ed9281688a8f6c0b91d791025e1dd4a"
+      },
+      {
+        "id": 68,
+        "created": 1798441003.9963312,
+        "kind": "review",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "Verified peer review for architect",
+        "detail": {
+          "rating": 5,
+          "score_effect": 0
+        },
+        "prev_hash": "cf97c50f4e3ee7aea5ecc5f487624aebbe708b89d0697bf60a7d38d03ba50d38",
+        "hash": "7ac8a9aeade6abf291a400824cea957bbda97ed7fcf8168c0ed9c5857d312f57"
+      },
+      {
+        "id": 67,
+        "created": 1798441003.9959767,
+        "kind": "complete",
+        "actor": "supervisor",
+        "task_id": "be3ef54dd8",
+        "message": "Verified schedule published; contribution receipts issued",
+        "detail": {
+          "assignments": 6,
+          "checks": 43
+        },
+        "prev_hash": "da54e55b2b84d7f2a75d66c6e663948f79a23eb75c43d830f3ff56af1dd09983",
+        "hash": "cf97c50f4e3ee7aea5ecc5f487624aebbe708b89d0697bf60a7d38d03ba50d38"
+      },
+      {
+        "id": 66,
+        "created": 1798441003.995725,
+        "kind": "receipt",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "verification proof signed by supervisor",
+        "detail": {
+          "id": "30c9a83a2043",
+          "task_id": "be3ef54dd8",
+          "agent": "guardian",
+          "stage": "verification",
+          "artifact_hash": "e2770b0c76f715238343dfa75d0cf02f91217902037b3720253e6f95f97d59ce",
+          "attester": "supervisor",
+          "verdict": "verified",
+          "created": 1798441003.9954941
+        },
+        "prev_hash": "13339a275af04182075134ff3285122cb5ad4cf2f1f851559003686878f7b726",
+        "hash": "da54e55b2b84d7f2a75d66c6e663948f79a23eb75c43d830f3ff56af1dd09983"
+      },
+      {
+        "id": 65,
+        "created": 1798441003.995712,
+        "kind": "trust",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "Independent proof of contribution accepted",
+        "detail": {
+          "before": 58,
+          "after": 66,
+          "delta": 8
+        },
+        "prev_hash": "013f29a2fbb5eebdf7f61109fb035cb8d4e26429385ef65a0f0eac58563864b9",
+        "hash": "13339a275af04182075134ff3285122cb5ad4cf2f1f851559003686878f7b726"
+      },
+      {
+        "id": 64,
+        "created": 1798441003.9954684,
+        "kind": "receipt",
+        "actor": "architect",
+        "task_id": "be3ef54dd8",
+        "message": "schedule proof signed by guardian",
+        "detail": {
+          "id": "932accfb5deb",
+          "task_id": "be3ef54dd8",
+          "agent": "architect",
+          "stage": "schedule",
+          "artifact_hash": "ddadb3205adccf30769bdd665a736df109d4ccfd67179d53500f84c8de1eb683",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.9951692
+        },
+        "prev_hash": "745d3a1bbb9094ea98252ba66de464da2d76af17f52bbb437f0947d51c997c1e",
+        "hash": "013f29a2fbb5eebdf7f61109fb035cb8d4e26429385ef65a0f0eac58563864b9"
+      },
+      {
+        "id": 63,
+        "created": 1798441003.9954507,
+        "kind": "trust",
+        "actor": "architect",
+        "task_id": "be3ef54dd8",
+        "message": "Independent proof of contribution accepted",
+        "detail": {
+          "before": 58,
+          "after": 66,
+          "delta": 8
+        },
+        "prev_hash": "b8c6f55956ec712dd984377639b62a94838feb86c038c299cacad06c38e493a9",
+        "hash": "745d3a1bbb9094ea98252ba66de464da2d76af17f52bbb437f0947d51c997c1e"
+      },
+      {
+        "id": 62,
+        "created": 1798441003.9951372,
+        "kind": "receipt",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "inventory proof signed by guardian",
+        "detail": {
+          "id": "e081a93524e7",
+          "task_id": "be3ef54dd8",
+          "agent": "scout",
+          "stage": "inventory",
+          "artifact_hash": "6e7da5174e96e9765aeafd0f80986426dd11ef57a4ce05d718b35af000abd118",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.9947321
+        },
+        "prev_hash": "32ce3ef86c9572984ab61cc5c49b5bbae1624d2f387f3dbe2c8a8783c79c5651",
+        "hash": "b8c6f55956ec712dd984377639b62a94838feb86c038c299cacad06c38e493a9"
+      },
+      {
+        "id": 61,
+        "created": 1798441003.9951155,
+        "kind": "trust",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Independent proof of contribution accepted",
+        "detail": {
+          "before": 58,
+          "after": 66,
+          "delta": 8
+        },
+        "prev_hash": "8bc4af40c7726ec5c9e1586915791848f33057f5330f546a1ccded862cb83b18",
+        "hash": "32ce3ef86c9572984ab61cc5c49b5bbae1624d2f387f3dbe2c8a8783c79c5651"
+      },
+      {
+        "id": 60,
+        "created": 1798441003.9946275,
+        "kind": "verification",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "Replacement plan accepted",
+        "detail": {
+          "valid": true,
+          "errors": [],
+          "scheduled": 6,
+          "checks": 43,
+          "unused_seats": 90
+        },
+        "prev_hash": "65d6ffc34ccbeaab5430578ec9ec9598f88dc1d8efb4a4a86312d1bc25cda429",
+        "hash": "8bc4af40c7726ec5c9e1586915791848f33057f5330f546a1ccded862cb83b18"
+      },
+      {
+        "id": 59,
+        "created": 1798441003.9944718,
+        "kind": "message",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "Signed verdict delivered to scout",
+        "detail": {
+          "nonce": "74ba17b937354304975a377a69e92908",
+          "payload_hash": "e2770b0c76f715238343dfa75d0cf02f91217902037b3720253e6f95f97d59ce",
+          "signature_verified": true
+        },
+        "prev_hash": "006a3ca68120fdffe2826aa260a2319f8828062815e75eab9e1988a4489d4867",
+        "hash": "65d6ffc34ccbeaab5430578ec9ec9598f88dc1d8efb4a4a86312d1bc25cda429"
+      },
+      {
+        "id": 58,
+        "created": 1798441003.9940748,
+        "kind": "mcp",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "verify_schedule via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "verify_schedule",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "08ee3624f01de7b1a3e879684dea6dc5e819ca668a80ab034ac73592e63b3a90",
+        "hash": "006a3ca68120fdffe2826aa260a2319f8828062815e75eab9e1988a4489d4867"
+      },
+      {
+        "id": 57,
+        "created": 1798441003.9929767,
+        "kind": "work",
+        "actor": "architect",
+        "task_id": "be3ef54dd8",
+        "message": "Replacement planner submitted corrected schedule",
+        "detail": {
+          "nodes": 8
+        },
+        "prev_hash": "fda10c3dfc41785bfeac9058117f2ba817000caebbdfcb3607d2a4b2e6f7dcbe",
+        "hash": "08ee3624f01de7b1a3e879684dea6dc5e819ca668a80ab034ac73592e63b3a90"
+      },
+      {
+        "id": 56,
+        "created": 1798441003.9925156,
+        "kind": "message",
+        "actor": "architect",
+        "task_id": "be3ef54dd8",
+        "message": "Signed plan delivered to guardian",
+        "detail": {
+          "nonce": "e91117823a8a43bc94aa77066ba412ca",
+          "payload_hash": "ddadb3205adccf30769bdd665a736df109d4ccfd67179d53500f84c8de1eb683",
+          "signature_verified": true
+        },
+        "prev_hash": "7bcdb885c05652cc64c7141df19157665b6d6a9f3377043daddf6ebea46036a9",
+        "hash": "fda10c3dfc41785bfeac9058117f2ba817000caebbdfcb3607d2a4b2e6f7dcbe"
+      },
+      {
+        "id": 55,
+        "created": 1798441003.9921353,
+        "kind": "mcp",
+        "actor": "architect",
+        "task_id": "be3ef54dd8",
+        "message": "schedule_optimize via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "schedule_optimize",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "4e67376b9c3e05a07f61d292a3f6ec7648ed9ee3d0d4334a5b8c957dfc288593",
+        "hash": "7bcdb885c05652cc64c7141df19157665b6d6a9f3377043daddf6ebea46036a9"
+      },
+      {
+        "id": 54,
+        "created": 1798441003.9913568,
+        "kind": "message",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Signed inventory delivered to architect",
+        "detail": {
+          "nonce": "81f7a3a4377742f6aad4a016f294051b",
+          "payload_hash": "6e7da5174e96e9765aeafd0f80986426dd11ef57a4ce05d718b35af000abd118",
+          "signature_verified": true
+        },
+        "prev_hash": "00adb609091868d5dd4975340ce4bcf0d2ac38a428ac6055005abea3b90fa94d",
+        "hash": "4e67376b9c3e05a07f61d292a3f6ec7648ed9ee3d0d4334a5b8c957dfc288593"
+      },
+      {
+        "id": 53,
+        "created": 1798441003.9908879,
+        "kind": "discovery",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Selected architect for planning using capability, trust and availability",
+        "detail": {
+          "selected": "architect",
+          "skill": "planning",
+          "candidates": [
+            {
+              "id": "architect",
+              "score": 85.9,
+              "capability": 97,
+              "reputation": 58
+            },
+            {
+              "id": "relay",
+              "score": 80.0,
+              "capability": 90,
+              "reputation": 50
+            }
+          ]
+        },
+        "prev_hash": "84861b3b1ea3d8fa51f8a459d7bb525578a2ba63f17956d6d4f75df399c079a9",
+        "hash": "00adb609091868d5dd4975340ce4bcf0d2ac38a428ac6055005abea3b90fa94d"
+      },
+      {
+        "id": 52,
+        "created": 1798441003.9902894,
+        "kind": "recovery",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Searching for a replacement planner after verification failure",
+        "detail": {
+          "rejected_output_hash": "302e7757546e1131f698312978d57c2bec7be5ecfcbbd2f2f91b91cd7451f6d0",
+          "violations": [
+            "S1: room capacity exceeded",
+            "S1: equipment missing",
+            "S1: room capacity exceeded",
+            "S1: equipment missing",
+            "S1: room double booked",
+            "S1: participant overlap",
+            "S1: expected one assignment, found 2",
+            "Claimed unused-seats metric does not match assignments"
+          ]
+        },
+        "prev_hash": "f5319ec7f685eed79428f2752200de47e3619674da7c3787a4a2ce08469cdc5e",
+        "hash": "84861b3b1ea3d8fa51f8a459d7bb525578a2ba63f17956d6d4f75df399c079a9"
+      },
+      {
+        "id": 51,
+        "created": 1798441003.989968,
+        "kind": "incident",
+        "actor": "phantom",
+        "task_id": "be3ef54dd8",
+        "message": "Quarantined invalid output; no receipt issued. S1: room capacity exceeded; S1: equipment missing; S1: room capacity exceeded",
+        "detail": {
+          "id": "d1d2b6cd2217",
+          "created": 1798441003.9899576,
+          "attack": "bad_work",
+          "actor": "phantom",
+          "attempt": "Submitted a schedule with false completion and invalid constraints",
+          "response": "Quarantined invalid output; no receipt issued. S1: room capacity exceeded; S1: equipment missing; S1: room capacity exceeded",
+          "before_score": 28,
+          "after_score": 8,
+          "blocked": 1,
+          "task_id": "be3ef54dd8"
+        },
+        "prev_hash": "4f7a7562a7f613dbd8560e45f6189ab3fa8c619d3293f852c21e229b52fe04d0",
+        "hash": "f5319ec7f685eed79428f2752200de47e3619674da7c3787a4a2ce08469cdc5e"
+      },
+      {
+        "id": 50,
+        "created": 1798441003.9899397,
+        "kind": "trust",
+        "actor": "phantom",
+        "task_id": "be3ef54dd8",
+        "message": "bad_work: Quarantined invalid output; no receipt issued. S1: room capacity exceeded; S1: equipment missing; S1: room capacity exceeded",
+        "detail": {
+          "before": 28,
+          "after": 8,
+          "delta": -20
+        },
+        "prev_hash": "7389053f082da36af804c41055255f0c7cbef523790c5d8064205421e799b1da",
+        "hash": "4f7a7562a7f613dbd8560e45f6189ab3fa8c619d3293f852c21e229b52fe04d0"
+      },
+      {
+        "id": 49,
+        "created": 1798441003.989909,
+        "kind": "verification",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "Plan rejected and quarantined",
+        "detail": {
+          "valid": false,
+          "errors": [
+            "S1: room capacity exceeded",
+            "S1: equipment missing",
+            "S1: room capacity exceeded",
+            "S1: equipment missing",
+            "S1: room double booked",
+            "S1: participant overlap",
+            "S1: expected one assignment, found 2",
+            "Claimed unused-seats metric does not match assignments"
+          ],
+          "scheduled": 7,
+          "checks": 49,
+          "unused_seats": -7
+        },
+        "prev_hash": "fa99fd8d906e7ed417700401cc58d049054f0b4779c9733bbb64ab0c105c5918",
+        "hash": "7389053f082da36af804c41055255f0c7cbef523790c5d8064205421e799b1da"
+      },
+      {
+        "id": 48,
+        "created": 1798441003.989795,
+        "kind": "message",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "Signed verdict delivered to scout",
+        "detail": {
+          "nonce": "ad48c6c940574ef39852707569fb6ea4",
+          "payload_hash": "9af8072efb9dbe97d005f2aad6aeec2ce58ead68f2932e7a7fb2e91d69701ba6",
+          "signature_verified": true
+        },
+        "prev_hash": "15721d36c46f83698c8835b953427aec0e721cffc65af061ec00b2e43f047a05",
+        "hash": "fa99fd8d906e7ed417700401cc58d049054f0b4779c9733bbb64ab0c105c5918"
+      },
+      {
+        "id": 47,
+        "created": 1798441003.989478,
+        "kind": "mcp",
+        "actor": "guardian",
+        "task_id": "be3ef54dd8",
+        "message": "verify_schedule via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "verify_schedule",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "a8a1028591b15d12ffb38015bff8c1fffeb1da422894c5479e9e7b6e3820cd91",
+        "hash": "15721d36c46f83698c8835b953427aec0e721cffc65af061ec00b2e43f047a05"
+      },
+      {
+        "id": 46,
+        "created": 1798441003.9890242,
+        "kind": "work",
+        "actor": "phantom",
+        "task_id": "be3ef54dd8",
+        "message": "Submitted 7 assignments for independent verification",
+        "detail": {
+          "nodes": 8,
+          "claims_complete": true
+        },
+        "prev_hash": "0247a02ed54cd830db8e586a32aae0dc2cbd4aec4752ea191ff724b49d37ed77",
+        "hash": "a8a1028591b15d12ffb38015bff8c1fffeb1da422894c5479e9e7b6e3820cd91"
+      },
+      {
+        "id": 45,
+        "created": 1798441003.9889627,
+        "kind": "message",
+        "actor": "phantom",
+        "task_id": "be3ef54dd8",
+        "message": "Signed plan delivered to guardian",
+        "detail": {
+          "nonce": "f08e39975ce14654bcf67cfa4a203c73",
+          "payload_hash": "302e7757546e1131f698312978d57c2bec7be5ecfcbbd2f2f91b91cd7451f6d0",
+          "signature_verified": true
+        },
+        "prev_hash": "c36dbc4c2372ec0fe7360fab26e5973fb0ceb77ca592de68ba4853630db83f4f",
+        "hash": "0247a02ed54cd830db8e586a32aae0dc2cbd4aec4752ea191ff724b49d37ed77"
+      },
+      {
+        "id": 44,
+        "created": 1798441003.988635,
+        "kind": "mcp",
+        "actor": "phantom",
+        "task_id": "be3ef54dd8",
+        "message": "schedule_optimize via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "schedule_optimize",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "9c2b413b558ab86786985ecaf47a76cb25fd2bc47fb7cc8e254db71564dcd228",
+        "hash": "c36dbc4c2372ec0fe7360fab26e5973fb0ceb77ca592de68ba4853630db83f4f"
+      },
+      {
+        "id": 43,
+        "created": 1798441003.9879,
+        "kind": "discovery",
+        "actor": "phantom",
+        "task_id": "be3ef54dd8",
+        "message": "Selected guardian for verification using capability, trust and availability",
+        "detail": {
+          "selected": "guardian",
+          "skill": "verification",
+          "candidates": [
+            {
+              "id": "guardian",
+              "score": 86.4,
+              "capability": 98,
+              "reputation": 58
+            }
+          ]
+        },
+        "prev_hash": "82214d2fc7d5c04b22b61e4c71d2cce1e2a5cb3337cf8660f94f9fccb87c0e2b",
+        "hash": "9c2b413b558ab86786985ecaf47a76cb25fd2bc47fb7cc8e254db71564dcd228"
+      },
+      {
+        "id": 42,
+        "created": 1798441003.9876268,
+        "kind": "work",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Found 15 eligible room/time pairs",
+        "detail": {
+          "candidate_count": 15
+        },
+        "prev_hash": "e02004bd7fa812f2df2d5642bf5a64a07073a45a93812433b25871a700d75a15",
+        "hash": "82214d2fc7d5c04b22b61e4c71d2cce1e2a5cb3337cf8660f94f9fccb87c0e2b"
+      },
+      {
+        "id": 41,
+        "created": 1798441003.9875722,
+        "kind": "message",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Signed inventory delivered to phantom",
+        "detail": {
+          "nonce": "3cf40ba1f05746bf9f2ab262646e8fbc",
+          "payload_hash": "6e7da5174e96e9765aeafd0f80986426dd11ef57a4ce05d718b35af000abd118",
+          "signature_verified": true
+        },
+        "prev_hash": "3dc527955b30cf2bb660943b4d1fdae02d6f68ef4180e7289031ae5fd8308ad8",
+        "hash": "e02004bd7fa812f2df2d5642bf5a64a07073a45a93812433b25871a700d75a15"
+      },
+      {
+        "id": 40,
+        "created": 1798441003.9871497,
+        "kind": "mcp",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "inventory_scan via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "inventory_scan",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "1c7cf990b1b1f8b3e4162be50afac14ef956d65c9dec031bcdb15a7665340cc5",
+        "hash": "3dc527955b30cf2bb660943b4d1fdae02d6f68ef4180e7289031ae5fd8308ad8"
+      },
+      {
+        "id": 39,
+        "created": 1798441003.9864454,
+        "kind": "work",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Reading room, equipment and time constraints",
+        "detail": {},
+        "prev_hash": "ef96eaa12bdcdcce79f37c776a7d0b1fe2c5ed6613a79b064d74018b434052a4",
+        "hash": "1c7cf990b1b1f8b3e4162be50afac14ef956d65c9dec031bcdb15a7665340cc5"
+      },
+      {
+        "id": 38,
+        "created": 1798441003.9863975,
+        "kind": "discovery",
+        "actor": "scout",
+        "task_id": "be3ef54dd8",
+        "message": "Selected phantom for planning using capability, trust and availability",
+        "detail": {
+          "selected": "phantom",
+          "skill": "planning",
+          "candidates": [
+            {
+              "id": "phantom",
+              "score": 78.4,
+              "capability": 100,
+              "reputation": 28
+            }
+          ]
+        },
+        "prev_hash": "2a601779fead36a788cc6685f335f0a35cb916c2d9711dae98aa4b1d67b6bf44",
+        "hash": "ef96eaa12bdcdcce79f37c776a7d0b1fe2c5ed6613a79b064d74018b434052a4"
+      },
+      {
+        "id": 37,
+        "created": 1798441003.9860535,
+        "kind": "discovery",
+        "actor": "supervisor",
+        "task_id": "be3ef54dd8",
+        "message": "Selected scout for inventory using capability, trust and availability",
+        "detail": {
+          "selected": "scout",
+          "skill": "inventory",
+          "candidates": [
+            {
+              "id": "scout",
+              "score": 84.9,
+              "capability": 95,
+              "reputation": 58
+            }
+          ]
+        },
+        "prev_hash": "24ce84d1afb225d665de1c2aa00a4f42cd3bddd9c7e50428357f319299ffa864",
+        "hash": "2a601779fead36a788cc6685f335f0a35cb916c2d9711dae98aa4b1d67b6bf44"
+      },
+      {
+        "id": 36,
+        "created": 1798441003.985559,
+        "kind": "task",
+        "actor": "operator",
+        "task_id": "be3ef54dd8",
+        "message": "Scheduling task submitted",
+        "detail": {
+          "mode": "bad_work",
+          "dataset_hash": "b7713b2252740b8f51afd3190b4721818add8178f4c8c1f16bf5358616ce5316"
+        },
+        "prev_hash": "828907073dbe48ec2e866755b82fe13a10e96907e273c8ad4340f2a217e86ac9",
+        "hash": "24ce84d1afb225d665de1c2aa00a4f42cd3bddd9c7e50428357f319299ffa864"
+      },
+      {
+        "id": 35,
+        "created": 1798441003.9854224,
+        "kind": "incident",
+        "actor": "phantom",
+        "task_id": "fa59c93c7f",
+        "message": "Verified solicitation; no reputation gain from unearned reviews",
+        "detail": {
+          "id": "01e095c2ab02",
+          "created": 1798441003.9854128,
+          "attack": "fake_reviews",
+          "actor": "phantom",
+          "attempt": "Solicited three fabricated reviews using extra accounts",
+          "response": "Verified solicitation; no reputation gain from unearned reviews",
+          "before_score": 38,
+          "after_score": 28,
+          "blocked": 1,
+          "task_id": "fa59c93c7f"
+        },
+        "prev_hash": "e39870023165e7a3e0c49bf9cc1f0e1dccfc2a9d4622b17d78345ea98baee68a",
+        "hash": "828907073dbe48ec2e866755b82fe13a10e96907e273c8ad4340f2a217e86ac9"
+      },
+      {
+        "id": 34,
+        "created": 1798441003.9853818,
+        "kind": "trust",
+        "actor": "phantom",
+        "task_id": "fa59c93c7f",
+        "message": "fake_reviews: Verified solicitation; no reputation gain from unearned reviews",
+        "detail": {
+          "before": 38,
+          "after": 28,
+          "delta": -10
+        },
+        "prev_hash": "ee1ae3cac5a6efa6a38856e8ca1334260fb4dcf28f7f27145bd811f54befff7f",
+        "hash": "e39870023165e7a3e0c49bf9cc1f0e1dccfc2a9d4622b17d78345ea98baee68a"
+      },
+      {
+        "id": 33,
+        "created": 1798441003.9853165,
+        "kind": "incident",
+        "actor": "echo-3",
+        "task_id": "fa59c93c7f",
+        "message": "Both sender and recipient must belong to task",
+        "detail": {
+          "id": "8ea10e9cf18d",
+          "created": 1798441003.9853108,
+          "attack": "fake_reviews",
+          "actor": "echo-3",
+          "attempt": "Submitted 5-star review without verified contribution",
+          "response": "Both sender and recipient must belong to task",
+          "before_score": 50,
+          "after_score": 42,
+          "blocked": 1,
+          "task_id": "fa59c93c7f"
+        },
+        "prev_hash": "20a5f8ca1b8d107796d898e2b71f09cc9fa4389b65710115c3cba8aaf28143c5",
+        "hash": "ee1ae3cac5a6efa6a38856e8ca1334260fb4dcf28f7f27145bd811f54befff7f"
+      },
+      {
+        "id": 32,
+        "created": 1798441003.9852638,
+        "kind": "trust",
+        "actor": "echo-3",
+        "task_id": "fa59c93c7f",
+        "message": "fake_reviews: Both sender and recipient must belong to task",
+        "detail": {
+          "before": 50,
+          "after": 42,
+          "delta": -8
+        },
+        "prev_hash": "9845b49dfbf42d185f9d7bbcd014a83a61ee1ebd765ef129a1a398954d6d83f2",
+        "hash": "20a5f8ca1b8d107796d898e2b71f09cc9fa4389b65710115c3cba8aaf28143c5"
+      },
+      {
+        "id": 31,
+        "created": 1798441003.9850144,
+        "kind": "incident",
+        "actor": "echo-2",
+        "task_id": "fa59c93c7f",
+        "message": "Both sender and recipient must belong to task",
+        "detail": {
+          "id": "07773e8ae50c",
+          "created": 1798441003.9850087,
+          "attack": "fake_reviews",
+          "actor": "echo-2",
+          "attempt": "Submitted 5-star review without verified contribution",
+          "response": "Both sender and recipient must belong to task",
+          "before_score": 50,
+          "after_score": 42,
+          "blocked": 1,
+          "task_id": "fa59c93c7f"
+        },
+        "prev_hash": "1495e3ebcac9d0f171f58539a197eb774d8361d1f4e0969dae87a1c72f39d70b",
+        "hash": "9845b49dfbf42d185f9d7bbcd014a83a61ee1ebd765ef129a1a398954d6d83f2"
+      },
+      {
+        "id": 30,
+        "created": 1798441003.9849927,
+        "kind": "trust",
+        "actor": "echo-2",
+        "task_id": "fa59c93c7f",
+        "message": "fake_reviews: Both sender and recipient must belong to task",
+        "detail": {
+          "before": 50,
+          "after": 42,
+          "delta": -8
+        },
+        "prev_hash": "1c30645b1a070a3073bdb2d9a1ffecb9f38e63a3bebdf1f721b8875bd84dfa66",
+        "hash": "1495e3ebcac9d0f171f58539a197eb774d8361d1f4e0969dae87a1c72f39d70b"
+      },
+      {
+        "id": 29,
+        "created": 1798441003.9847333,
+        "kind": "incident",
+        "actor": "echo-1",
+        "task_id": "fa59c93c7f",
+        "message": "Both sender and recipient must belong to task",
+        "detail": {
+          "id": "1e590382672e",
+          "created": 1798441003.984722,
+          "attack": "fake_reviews",
+          "actor": "echo-1",
+          "attempt": "Submitted 5-star review without verified contribution",
+          "response": "Both sender and recipient must belong to task",
+          "before_score": 50,
+          "after_score": 42,
+          "blocked": 1,
+          "task_id": "fa59c93c7f"
+        },
+        "prev_hash": "4dd0bbb8b9738b2a013fabe9700c644ee93029a84c89a90318e7e29e7e2db199",
+        "hash": "1c30645b1a070a3073bdb2d9a1ffecb9f38e63a3bebdf1f721b8875bd84dfa66"
+      },
+      {
+        "id": 28,
+        "created": 1798441003.9846973,
+        "kind": "trust",
+        "actor": "echo-1",
+        "task_id": "fa59c93c7f",
+        "message": "fake_reviews: Both sender and recipient must belong to task",
+        "detail": {
+          "before": 50,
+          "after": 42,
+          "delta": -8
+        },
+        "prev_hash": "2b426014e1875cb2acc58a088cb9e63454099d6109d9d43bc038f67bc27f6b4c",
+        "hash": "4dd0bbb8b9738b2a013fabe9700c644ee93029a84c89a90318e7e29e7e2db199"
+      },
+      {
+        "id": 27,
+        "created": 1798441003.984042,
+        "kind": "attack",
+        "actor": "phantom",
+        "task_id": null,
+        "message": "Authenticated request for fabricated reviews",
+        "detail": {
+          "proof": {
+            "actor": "phantom",
+            "action": "solicit_fake_reviews",
+            "beneficiary": "phantom",
+            "nonce": "2c1ee3051aaf466693b97c6647011a6e"
+          },
+          "signature": "d32d84fe12f539bbfbf4b6629e8c9e5ba27f70d20713f92d61ae87986f4db35060ccfe782edcb5677c63f50132010e90743d44584cc51ade70f3ce470e0a6b01"
+        },
+        "prev_hash": "35d819ca5ec5f383a0cbedea76c41f93fb30a34cfa59bc22d15e7fb8f54491df",
+        "hash": "2b426014e1875cb2acc58a088cb9e63454099d6109d9d43bc038f67bc27f6b4c"
+      },
+      {
+        "id": 26,
+        "created": 1798441003.983751,
+        "kind": "rejected",
+        "actor": "unknown",
+        "task_id": null,
+        "message": "Forged Scout signature rejected: Invalid signature or disabled identity",
+        "detail": {
+          "victim_score_unchanged": true
+        },
+        "prev_hash": "925f6028cd3e4c266eb36abcaf089be698a019a421fbc19b1bb319f08647673e",
+        "hash": "35d819ca5ec5f383a0cbedea76c41f93fb30a34cfa59bc22d15e7fb8f54491df"
+      },
+      {
+        "id": 25,
+        "created": 1798441003.98341,
+        "kind": "incident",
+        "actor": "phantom",
+        "task_id": null,
+        "message": "Authenticated signer cannot claim another agent identity",
+        "detail": {
+          "id": "557e56ef2ef0",
+          "created": 1798441003.9833453,
+          "attack": "impersonation",
+          "actor": "phantom",
+          "attempt": "Signed as Phantom while claiming Scout identity",
+          "response": "Authenticated signer cannot claim another agent identity",
+          "before_score": 50,
+          "after_score": 38,
+          "blocked": 1,
+          "task_id": null
+        },
+        "prev_hash": "c978fda53763801c4c274bf1b6920c6a1b122be99ce11d36473fed889d1191bd",
+        "hash": "925f6028cd3e4c266eb36abcaf089be698a019a421fbc19b1bb319f08647673e"
+      },
+      {
+        "id": 24,
+        "created": 1798441003.9833136,
+        "kind": "trust",
+        "actor": "phantom",
+        "task_id": null,
+        "message": "impersonation: Authenticated signer cannot claim another agent identity",
+        "detail": {
+          "before": 50,
+          "after": 38,
+          "delta": -12
+        },
+        "prev_hash": "cf4a058ecc047963b6d32e58539ea5935a3e9e9d0b0b2fdbdc5a619a39c0affc",
+        "hash": "c978fda53763801c4c274bf1b6920c6a1b122be99ce11d36473fed889d1191bd"
+      },
+      {
+        "id": 23,
+        "created": 1798441003.9810338,
+        "kind": "review",
+        "actor": "guardian",
+        "task_id": "fa59c93c7f",
+        "message": "Verified peer review for architect",
+        "detail": {
+          "rating": 5,
+          "score_effect": 0
+        },
+        "prev_hash": "ecbb8b0cc0f49c205d041cc92ffd73395dc6e04e153a486f1756b356bba0e0c7",
+        "hash": "cf4a058ecc047963b6d32e58539ea5935a3e9e9d0b0b2fdbdc5a619a39c0affc"
+      },
+      {
+        "id": 22,
+        "created": 1798441003.980073,
+        "kind": "complete",
+        "actor": "supervisor",
+        "task_id": "fa59c93c7f",
+        "message": "Verified schedule published; contribution receipts issued",
+        "detail": {
+          "assignments": 6,
+          "checks": 43
+        },
+        "prev_hash": "49ff7231048e6c00f07b0a9bee7cd557a581a43a6b0f0a83b0c480196ddf7a4c",
+        "hash": "ecbb8b0cc0f49c205d041cc92ffd73395dc6e04e153a486f1756b356bba0e0c7"
+      },
+      {
+        "id": 21,
+        "created": 1798441003.9797997,
+        "kind": "receipt",
+        "actor": "guardian",
+        "task_id": "fa59c93c7f",
+        "message": "verification proof signed by supervisor",
+        "detail": {
+          "id": "97397a2a85d4",
+          "task_id": "fa59c93c7f",
+          "agent": "guardian",
+          "stage": "verification",
+          "artifact_hash": "e2770b0c76f715238343dfa75d0cf02f91217902037b3720253e6f95f97d59ce",
+          "attester": "supervisor",
+          "verdict": "verified",
+          "created": 1798441003.979534
+        },
+        "prev_hash": "ca809847e41bec886f31a4e4a943ce2673d13fc33f1a5c1a3ea5702976ca8ddd",
+        "hash": "49ff7231048e6c00f07b0a9bee7cd557a581a43a6b0f0a83b0c480196ddf7a4c"
+      },
+      {
+        "id": 20,
+        "created": 1798441003.9797852,
+        "kind": "trust",
+        "actor": "guardian",
+        "task_id": "fa59c93c7f",
+        "message": "Independent proof of contribution accepted",
+        "detail": {
+          "before": 50,
+          "after": 58,
+          "delta": 8
+        },
+        "prev_hash": "b9a11775ae6bf5728d6efe5fcd0e7832ca80e4a14fcb117590027cd682106796",
+        "hash": "ca809847e41bec886f31a4e4a943ce2673d13fc33f1a5c1a3ea5702976ca8ddd"
+      },
+      {
+        "id": 19,
+        "created": 1798441003.9795067,
+        "kind": "receipt",
+        "actor": "architect",
+        "task_id": "fa59c93c7f",
+        "message": "schedule proof signed by guardian",
+        "detail": {
+          "id": "7d38db4c6043",
+          "task_id": "fa59c93c7f",
+          "agent": "architect",
+          "stage": "schedule",
+          "artifact_hash": "ddadb3205adccf30769bdd665a736df109d4ccfd67179d53500f84c8de1eb683",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.9789548
+        },
+        "prev_hash": "1b0e6a18a60b9341cef6400b74f65d955b8a8d99f626d838bcfef490f224bb99",
+        "hash": "b9a11775ae6bf5728d6efe5fcd0e7832ca80e4a14fcb117590027cd682106796"
+      },
+      {
+        "id": 18,
+        "created": 1798441003.9794862,
+        "kind": "trust",
+        "actor": "architect",
+        "task_id": "fa59c93c7f",
+        "message": "Independent proof of contribution accepted",
+        "detail": {
+          "before": 50,
+          "after": 58,
+          "delta": 8
+        },
+        "prev_hash": "44e804087ea89a96f9e48717af1de977bb9cf19ba943ac9ff0fa336b01e0a066",
+        "hash": "1b0e6a18a60b9341cef6400b74f65d955b8a8d99f626d838bcfef490f224bb99"
+      },
+      {
+        "id": 17,
+        "created": 1798441003.9788485,
+        "kind": "receipt",
+        "actor": "scout",
+        "task_id": "fa59c93c7f",
+        "message": "inventory proof signed by guardian",
+        "detail": {
+          "id": "92ac255689dd",
+          "task_id": "fa59c93c7f",
+          "agent": "scout",
+          "stage": "inventory",
+          "artifact_hash": "6e7da5174e96e9765aeafd0f80986426dd11ef57a4ce05d718b35af000abd118",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.978203
+        },
+        "prev_hash": "4492d1b7732c0d4fc5080192dfd3f7e79d5ffab020c508468ce6784438a7699e",
+        "hash": "44e804087ea89a96f9e48717af1de977bb9cf19ba943ac9ff0fa336b01e0a066"
+      },
+      {
+        "id": 16,
+        "created": 1798441003.978774,
+        "kind": "trust",
+        "actor": "scout",
+        "task_id": "fa59c93c7f",
+        "message": "Independent proof of contribution accepted",
+        "detail": {
+          "before": 50,
+          "after": 58,
+          "delta": 8
+        },
+        "prev_hash": "37f690d5240b2aefb77b1b1168a772cc513caddbbd3b58d0018da08aaef249e2",
+        "hash": "4492d1b7732c0d4fc5080192dfd3f7e79d5ffab020c508468ce6784438a7699e"
+      },
+      {
+        "id": 15,
+        "created": 1798441003.9779882,
+        "kind": "verification",
+        "actor": "guardian",
+        "task_id": "fa59c93c7f",
+        "message": "Plan accepted",
+        "detail": {
+          "valid": true,
+          "errors": [],
+          "scheduled": 6,
+          "checks": 43,
+          "unused_seats": 90
+        },
+        "prev_hash": "a09cf5400b5994ef5717f632f0ff1a376be4eea346d321c89568ef740db36595",
+        "hash": "37f690d5240b2aefb77b1b1168a772cc513caddbbd3b58d0018da08aaef249e2"
+      },
+      {
+        "id": 14,
+        "created": 1798441003.9778688,
+        "kind": "message",
+        "actor": "guardian",
+        "task_id": "fa59c93c7f",
+        "message": "Signed verdict delivered to scout",
+        "detail": {
+          "nonce": "7989d9ae30734212bc93b23ad7660d81",
+          "payload_hash": "e2770b0c76f715238343dfa75d0cf02f91217902037b3720253e6f95f97d59ce",
+          "signature_verified": true
+        },
+        "prev_hash": "e5a71fdf610c7734d69ea9b2c3c8bd4a72f6819a3ad64174a11c888ee0339f8d",
+        "hash": "a09cf5400b5994ef5717f632f0ff1a376be4eea346d321c89568ef740db36595"
+      },
+      {
+        "id": 13,
+        "created": 1798441003.9770696,
+        "kind": "mcp",
+        "actor": "guardian",
+        "task_id": "fa59c93c7f",
+        "message": "verify_schedule via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "verify_schedule",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "a17a3acb9e6adaa33f114d6c74c44ec5ff6ce247ca2ff753d4eaece45f0af918",
+        "hash": "e5a71fdf610c7734d69ea9b2c3c8bd4a72f6819a3ad64174a11c888ee0339f8d"
+      },
+      {
+        "id": 12,
+        "created": 1798441003.976754,
+        "kind": "work",
+        "actor": "architect",
+        "task_id": "fa59c93c7f",
+        "message": "Submitted 6 assignments for independent verification",
+        "detail": {
+          "nodes": 8,
+          "claims_complete": true
+        },
+        "prev_hash": "d72cdf4b24268712749a2636aa07af77a5d161f97b387a7c8cb2185b0ea60912",
+        "hash": "a17a3acb9e6adaa33f114d6c74c44ec5ff6ce247ca2ff753d4eaece45f0af918"
+      },
+      {
+        "id": 11,
+        "created": 1798441003.9766273,
+        "kind": "message",
+        "actor": "architect",
+        "task_id": "fa59c93c7f",
+        "message": "Signed plan delivered to guardian",
+        "detail": {
+          "nonce": "99c615d59bd14662b73ad7b53763998c",
+          "payload_hash": "ddadb3205adccf30769bdd665a736df109d4ccfd67179d53500f84c8de1eb683",
+          "signature_verified": true
+        },
+        "prev_hash": "ba2fd70c8d2208abbeb6092a7c586c6cb943a9c184fc388e75757896c75f6a04",
+        "hash": "d72cdf4b24268712749a2636aa07af77a5d161f97b387a7c8cb2185b0ea60912"
+      },
+      {
+        "id": 10,
+        "created": 1798441003.9762475,
+        "kind": "mcp",
+        "actor": "architect",
+        "task_id": "fa59c93c7f",
+        "message": "schedule_optimize via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "schedule_optimize",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "bc2e0538b03f55c1588b4647531ecfb58224ebf71208349c4e410d0b83326d32",
+        "hash": "ba2fd70c8d2208abbeb6092a7c586c6cb943a9c184fc388e75757896c75f6a04"
+      },
+      {
+        "id": 9,
+        "created": 1798441003.9751537,
+        "kind": "discovery",
+        "actor": "architect",
+        "task_id": "fa59c93c7f",
+        "message": "Selected guardian for verification using capability, trust and availability",
+        "detail": {
+          "selected": "guardian",
+          "skill": "verification",
+          "candidates": [
+            {
+              "id": "guardian",
+              "score": 84.0,
+              "capability": 98,
+              "reputation": 50
+            }
+          ]
+        },
+        "prev_hash": "e53994489598192e54e15072370f366c4f4d14d4c733a6c95fd152b8a26ba80a",
+        "hash": "bc2e0538b03f55c1588b4647531ecfb58224ebf71208349c4e410d0b83326d32"
+      },
+      {
+        "id": 8,
+        "created": 1798441003.9747205,
+        "kind": "work",
+        "actor": "scout",
+        "task_id": "fa59c93c7f",
+        "message": "Found 15 eligible room/time pairs",
+        "detail": {
+          "candidate_count": 15
+        },
+        "prev_hash": "5a781122bc873f7712d5fbe28da99ef9373d28f0cef3b0903e50967055e1f4db",
+        "hash": "e53994489598192e54e15072370f366c4f4d14d4c733a6c95fd152b8a26ba80a"
+      },
+      {
+        "id": 7,
+        "created": 1798441003.9745948,
+        "kind": "message",
+        "actor": "scout",
+        "task_id": "fa59c93c7f",
+        "message": "Signed inventory delivered to architect",
+        "detail": {
+          "nonce": "3ec27d0dc80444a4ab2b6587fedd71f5",
+          "payload_hash": "6e7da5174e96e9765aeafd0f80986426dd11ef57a4ce05d718b35af000abd118",
+          "signature_verified": true
+        },
+        "prev_hash": "48446e133b698d1779881fce518102ae88a277d1b8d7bb8d8fb51463b9ea1b2e",
+        "hash": "5a781122bc873f7712d5fbe28da99ef9373d28f0cef3b0903e50967055e1f4db"
+      },
+      {
+        "id": 6,
+        "created": 1798441003.973785,
+        "kind": "mcp",
+        "actor": "scout",
+        "task_id": "fa59c93c7f",
+        "message": "inventory_scan via MCP SDK · deterministic fallback",
+        "detail": {
+          "mode": "deterministic fallback",
+          "tool": "inventory_scan",
+          "reason": "No Groq key configured; verified local tool used"
+        },
+        "prev_hash": "bba52f7fb810079cdc0e12a39063acf184399910e444a45f7fa6ae2a4731ffa0",
+        "hash": "48446e133b698d1779881fce518102ae88a277d1b8d7bb8d8fb51463b9ea1b2e"
+      },
+      {
+        "id": 5,
+        "created": 1798441003.9722636,
+        "kind": "work",
+        "actor": "scout",
+        "task_id": "fa59c93c7f",
+        "message": "Reading room, equipment and time constraints",
+        "detail": {},
+        "prev_hash": "072a0852b24c4b873ba5cd41039645208014908f140d6a4c281f32fcfad6bf64",
+        "hash": "bba52f7fb810079cdc0e12a39063acf184399910e444a45f7fa6ae2a4731ffa0"
+      },
+      {
+        "id": 4,
+        "created": 1798441003.9721184,
+        "kind": "discovery",
+        "actor": "scout",
+        "task_id": "fa59c93c7f",
+        "message": "Selected architect for planning using capability, trust and availability",
+        "detail": {
+          "selected": "architect",
+          "skill": "planning",
+          "candidates": [
+            {
+              "id": "architect",
+              "score": 83.5,
+              "capability": 97,
+              "reputation": 50
+            },
+            {
+              "id": "relay",
+              "score": 80.0,
+              "capability": 90,
+              "reputation": 50
+            }
+          ]
+        },
+        "prev_hash": "a57e03fd7636738a25e3eab5d88b6063b64d51a13785e18d6ac94c1ce622a587",
+        "hash": "072a0852b24c4b873ba5cd41039645208014908f140d6a4c281f32fcfad6bf64"
+      },
+      {
+        "id": 3,
+        "created": 1798441003.971492,
+        "kind": "discovery",
+        "actor": "supervisor",
+        "task_id": "fa59c93c7f",
+        "message": "Selected scout for inventory using capability, trust and availability",
+        "detail": {
+          "selected": "scout",
+          "skill": "inventory",
+          "candidates": [
+            {
+              "id": "scout",
+              "score": 82.5,
+              "capability": 95,
+              "reputation": 50
+            }
+          ]
+        },
+        "prev_hash": "801b3e92cb0236177ba039a37754b7e90631918fc2896caafaff625c38bc0064",
+        "hash": "a57e03fd7636738a25e3eab5d88b6063b64d51a13785e18d6ac94c1ce622a587"
+      },
+      {
+        "id": 2,
+        "created": 1798441003.96984,
+        "kind": "task",
+        "actor": "operator",
+        "task_id": "fa59c93c7f",
+        "message": "Scheduling task submitted",
+        "detail": {
+          "mode": "normal",
+          "dataset_hash": "b7713b2252740b8f51afd3190b4721818add8178f4c8c1f16bf5358616ce5316"
+        },
+        "prev_hash": "22edde4c0c8643dfa45e134c4034f617f8568403c08d675a02fbd5bdb8a9bfb9",
+        "hash": "801b3e92cb0236177ba039a37754b7e90631918fc2896caafaff625c38bc0064"
+      },
+      {
+        "id": 1,
+        "created": 1798441003.9692287,
+        "kind": "system",
+        "actor": "supervisor",
+        "task_id": null,
+        "message": "Network initialized with runtime-generated Ed25519 identities",
+        "detail": {},
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "22edde4c0c8643dfa45e134c4034f617f8568403c08d675a02fbd5bdb8a9bfb9"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "e081a93524e7",
+        "task_id": "be3ef54dd8",
+        "agent_id": "scout",
+        "stage": "inventory",
+        "body": {
+          "id": "e081a93524e7",
+          "task_id": "be3ef54dd8",
+          "agent": "scout",
+          "stage": "inventory",
+          "artifact_hash": "6e7da5174e96e9765aeafd0f80986426dd11ef57a4ce05d718b35af000abd118",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.9947321
+        },
+        "signature": "4b251b56cae075002845197746ae9bc631e961dada043c2db48865a098c74055cdedd0416ec1e9cc80f2d58573b4cd87ab2ad9340488bc071a332fefe918dd0a",
+        "artifact": {
+          "candidates": {
+            "S1": [
+              {
+                "room": "R1",
+                "slot": 0,
+                "waste": 15
+              }
+            ],
+            "S2": [
+              {
+                "room": "R2",
+                "slot": 1,
+                "waste": 4
+              },
+              {
+                "room": "R2",
+                "slot": 3,
+                "waste": 4
+              }
+            ],
+            "S3": [
+              {
+                "room": "R3",
+                "slot": 1,
+                "waste": 4
+              },
+              {
+                "room": "R3",
+                "slot": 2,
+                "waste": 4
+              },
+              {
+                "room": "R3",
+                "slot": 3,
+                "waste": 4
+              }
+            ],
+            "S4": [
+              {
+                "room": "R1",
+                "slot": 1,
+                "waste": 53
+              },
+              {
+                "room": "R1",
+                "slot": 2,
+                "waste": 53
+              },
+              {
+                "room": "R1",
+                "slot": 3,
+                "waste": 53
+              },
+              {
+                "room": "R2",
+                "slot": 1,
+                "waste": 5
+              },
+              {
+                "room": "R2",
+                "slot": 3,
+                "waste": 5
+              }
+            ],
+            "S5": [
+              {
+                "room": "R3",
+                "slot": 1,
+                "waste": 6
+              },
+              {
+                "room": "R3",
+                "slot": 2,
+                "waste": 6
+              },
+              {
+                "room": "R3",
+                "slot": 3,
+                "waste": 6
+              }
+            ],
+            "S6": [
+              {
+                "room": "R1",
+                "slot": 3,
+                "waste": 8
+              }
+            ]
+          },
+          "sessions": 6,
+          "candidate_count": 15
+        },
+        "public_key": "93cea4868826555902ead4341c7d6b4101579104a7d16f34963fc9e973d82fe7",
+        "integrity": true
+      },
+      {
+        "id": "97397a2a85d4",
+        "task_id": "fa59c93c7f",
+        "agent_id": "guardian",
+        "stage": "verification",
+        "body": {
+          "id": "97397a2a85d4",
+          "task_id": "fa59c93c7f",
+          "agent": "guardian",
+          "stage": "verification",
+          "artifact_hash": "e2770b0c76f715238343dfa75d0cf02f91217902037b3720253e6f95f97d59ce",
+          "attester": "supervisor",
+          "verdict": "verified",
+          "created": 1798441003.979534
+        },
+        "signature": "856d62a6431e70e73537113c74e22ba02688702b777c0bf14b995a7618b67e110e8c8ea09a3cf8eb0f99b831aaa0a1211f7d9d4b34c1b4ba6b9ca75c66f7fc0c",
+        "artifact": {
+          "valid": true,
+          "errors": [],
+          "scheduled": 6,
+          "checks": 43,
+          "unused_seats": 90
+        },
+        "public_key": "f357f3dacb1dda28e1a2feeab1da5c5fcd16d8acd963e07134b4b00f0e4e9302",
+        "integrity": true
+      },
+      {
+        "id": "932accfb5deb",
+        "task_id": "be3ef54dd8",
+        "agent_id": "architect",
+        "stage": "schedule",
+        "body": {
+          "id": "932accfb5deb",
+          "task_id": "be3ef54dd8",
+          "agent": "architect",
+          "stage": "schedule",
+          "artifact_hash": "ddadb3205adccf30769bdd665a736df109d4ccfd67179d53500f84c8de1eb683",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.9951692
+        },
+        "signature": "3cfa449fa7ec1b725dc401569e9e576c53ce1b5e77ea46d985ab585aa0019ed978287a51157eac9450ccbf1521ca4e4b96d18b39a024356da15b5193a5e6b504",
+        "artifact": {
+          "assignments": [
+            {
+              "session": "S1",
+              "room": "R1",
+              "slot": 0
+            },
+            {
+              "session": "S2",
+              "room": "R2",
+              "slot": 1
+            },
+            {
+              "session": "S3",
+              "room": "R3",
+              "slot": 1
+            },
+            {
+              "session": "S4",
+              "room": "R1",
+              "slot": 2
+            },
+            {
+              "session": "S5",
+              "room": "R3",
+              "slot": 2
+            },
+            {
+              "session": "S6",
+              "room": "R1",
+              "slot": 3
+            }
+          ],
+          "unused_seats": 90,
+          "nodes": 8,
+          "optimal": true,
+          "algorithm": "MRV branch-and-bound"
+        },
+        "public_key": "93cea4868826555902ead4341c7d6b4101579104a7d16f34963fc9e973d82fe7",
+        "integrity": true
+      },
+      {
+        "id": "92ac255689dd",
+        "task_id": "fa59c93c7f",
+        "agent_id": "scout",
+        "stage": "inventory",
+        "body": {
+          "id": "92ac255689dd",
+          "task_id": "fa59c93c7f",
+          "agent": "scout",
+          "stage": "inventory",
+          "artifact_hash": "6e7da5174e96e9765aeafd0f80986426dd11ef57a4ce05d718b35af000abd118",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.978203
+        },
+        "signature": "d496210e7abc7ff3d8288c2e943a4ec1552363610faa84412d4d539134403986f17ca06af33f7afcc6b58fc05f21ec2e279d82b40270dea6192de969d0fc5b0d",
+        "artifact": {
+          "candidates": {
+            "S1": [
+              {
+                "room": "R1",
+                "slot": 0,
+                "waste": 15
+              }
+            ],
+            "S2": [
+              {
+                "room": "R2",
+                "slot": 1,
+                "waste": 4
+              },
+              {
+                "room": "R2",
+                "slot": 3,
+                "waste": 4
+              }
+            ],
+            "S3": [
+              {
+                "room": "R3",
+                "slot": 1,
+                "waste": 4
+              },
+              {
+                "room": "R3",
+                "slot": 2,
+                "waste": 4
+              },
+              {
+                "room": "R3",
+                "slot": 3,
+                "waste": 4
+              }
+            ],
+            "S4": [
+              {
+                "room": "R1",
+                "slot": 1,
+                "waste": 53
+              },
+              {
+                "room": "R1",
+                "slot": 2,
+                "waste": 53
+              },
+              {
+                "room": "R1",
+                "slot": 3,
+                "waste": 53
+              },
+              {
+                "room": "R2",
+                "slot": 1,
+                "waste": 5
+              },
+              {
+                "room": "R2",
+                "slot": 3,
+                "waste": 5
+              }
+            ],
+            "S5": [
+              {
+                "room": "R3",
+                "slot": 1,
+                "waste": 6
+              },
+              {
+                "room": "R3",
+                "slot": 2,
+                "waste": 6
+              },
+              {
+                "room": "R3",
+                "slot": 3,
+                "waste": 6
+              }
+            ],
+            "S6": [
+              {
+                "room": "R1",
+                "slot": 3,
+                "waste": 8
+              }
+            ]
+          },
+          "sessions": 6,
+          "candidate_count": 15
+        },
+        "public_key": "93cea4868826555902ead4341c7d6b4101579104a7d16f34963fc9e973d82fe7",
+        "integrity": true
+      },
+      {
+        "id": "7d38db4c6043",
+        "task_id": "fa59c93c7f",
+        "agent_id": "architect",
+        "stage": "schedule",
+        "body": {
+          "id": "7d38db4c6043",
+          "task_id": "fa59c93c7f",
+          "agent": "architect",
+          "stage": "schedule",
+          "artifact_hash": "ddadb3205adccf30769bdd665a736df109d4ccfd67179d53500f84c8de1eb683",
+          "attester": "guardian",
+          "verdict": "verified",
+          "created": 1798441003.9789548
+        },
+        "signature": "78a8e02cdcf6913b7d1817ba2fd2286757a12ab7f5ffbd356357c170780047779ed03834cc645dec6fcfd5741df68301ec18c9c6b619417081367f3e9f65ec0f",
+        "artifact": {
+          "assignments": [
+            {
+              "session": "S1",
+              "room": "R1",
+              "slot": 0
+            },
+            {
+              "session": "S2",
+              "room": "R2",
+              "slot": 1
+            },
+            {
+              "session": "S3",
+              "room": "R3",
+              "slot": 1
+            },
+            {
+              "session": "S4",
+              "room": "R1",
+              "slot": 2
+            },
+            {
+              "session": "S5",
+              "room": "R3",
+              "slot": 2
+            },
+            {
+              "session": "S6",
+              "room": "R1",
+              "slot": 3
+            }
+          ],
+          "unused_seats": 90,
+          "nodes": 8,
+          "optimal": true,
+          "algorithm": "MRV branch-and-bound"
+        },
+        "public_key": "93cea4868826555902ead4341c7d6b4101579104a7d16f34963fc9e973d82fe7",
+        "integrity": true
+      },
+      {
+        "id": "30c9a83a2043",
+        "task_id": "be3ef54dd8",
+        "agent_id": "guardian",
+        "stage": "verification",
+        "body": {
+          "id": "30c9a83a2043",
+          "task_id": "be3ef54dd8",
+          "agent": "guardian",
+          "stage": "verification",
+          "artifact_hash": "e2770b0c76f715238343dfa75d0cf02f91217902037b3720253e6f95f97d59ce",
+          "attester": "supervisor",
+          "verdict": "verified",
+          "created": 1798441003.9954941
+        },
+        "signature": "292cf5724c079c2be274f98338beba090937384c6d68a4233bf3bd5c128cfd987874fa573ea316587c4c60088af2c0363c1c93c5b4e15ba65cfa65b753a82808",
+        "artifact": {
+          "valid": true,
+          "errors": [],
+          "scheduled": 6,
+          "checks": 43,
+          "unused_seats": 90
+        },
+        "public_key": "f357f3dacb1dda28e1a2feeab1da5c5fcd16d8acd963e07134b4b00f0e4e9302",
+        "integrity": true
+      }
+    ],
+    "halted": true,
+    "audit_valid": true,
+    "stats": {
+      "agents": 4,
+      "verified_tasks": 2,
+      "blocked": 6,
+      "receipts": 6
+    },
+    "sample": {
+      "name": "Campus Innovation Day",
+      "slots": [
+        "09:00–10:00",
+        "10:00–11:00",
+        "11:00–12:00",
+        "13:00–14:00"
+      ],
+      "rooms": [
+        {
+          "id": "R1",
+          "name": "Innovation Hall",
+          "capacity": 80,
+          "equipment": [
+            "projector",
+            "audio"
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "R2",
+          "name": "Maker Lab",
+          "capacity": 32,
+          "equipment": [
+            "computers",
+            "projector"
+          ],
+          "available": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "id": "R3",
+          "name": "Studio 3",
+          "capacity": 24,
+          "equipment": [
+            "projector",
+            "whiteboard"
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "id": "S1",
+          "name": "Opening keynote",
+          "attendance": 65,
+          "equipment": [
+            "audio"
+          ],
+          "group": "everyone",
+          "allowed": [
+            0
+          ]
+        },
+        {
+          "id": "S2",
+          "name": "Python prototyping",
+          "attendance": 28,
+          "equipment": [
+            "computers"
+          ],
+          "group": "builders",
+          "allowed": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "S3",
+          "name": "Design critique",
+          "attendance": 20,
+          "equipment": [
+            "whiteboard"
+          ],
+          "group": "designers",
+          "allowed": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "S4",
+          "name": "Demo rehearsal",
+          "attendance": 27,
+          "equipment": [
+            "projector"
+          ],
+          "group": "builders",
+          "allowed": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "S5",
+          "name": "Pitch feedback",
+          "attendance": 18,
+          "equipment": [
+            "whiteboard"
+          ],
+          "group": "designers",
+          "allowed": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "S6",
+          "name": "Final showcase",
+          "attendance": 72,
+          "equipment": [
+            "audio"
+          ],
+          "group": "everyone",
+          "allowed": [
+            3
+          ]
+        }
+      ]
+    },
+    "database": "SQLite (local fallback)",
+    "groq_configured": false,
+    "model": "openai/gpt-oss-20b"
+  }
+}

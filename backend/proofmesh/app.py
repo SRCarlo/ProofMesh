@@ -7,6 +7,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 from .network import Network,NetworkError
 from .planning import InputError
+from .database import DatabaseUnavailable
 
 def create_app(network=None):
     mcp=FastMCP('ProofMesh',stateless_http=True,json_response=True,streamable_http_path='/mcp',transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
@@ -52,6 +53,9 @@ def create_app(network=None):
         """List independently signed contributions and signature integrity."""
         return n().snapshot()['receipts']
     def auth(request:Request):return request.app.state.network
+    @app.exception_handler(DatabaseUnavailable)
+    async def storage_unavailable(request,exc):
+        return JSONResponse({'detail':'Database temporarily unavailable. Refresh to verify the latest state before repeating any command.','code':'DATABASE_UNAVAILABLE'},status_code=503,headers={'Retry-After':'5','Cache-Control':'no-store'})
     @app.exception_handler(NetworkError)
     @app.exception_handler(InputError)
     async def invalid(request,exc):return JSONResponse({'detail':str(exc)},status_code=400)
@@ -98,6 +102,7 @@ def create_app(network=None):
         try:
             result=await mcp.call_tool(name,args)
             return {'result':result}
+        except DatabaseUnavailable:raise
         except Exception:raise HTTPException(400,'MCP tool call failed; check arguments')
     app.mount('/',mcp.streamable_http_app())
     return app

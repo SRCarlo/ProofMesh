@@ -64,10 +64,18 @@ async function proxy(req: NextRequest, context: Context) {
       headers,
       body,
       cache: "no-store",
-      signal: AbortSignal.timeout(55000),
+      signal: AbortSignal.timeout(req.method === "GET" ? 20000 : 45000),
     });
 
     const responseText = await response.text();
+    if ([429, 502, 503, 504].includes(response.status)) {
+      return json({
+        detail: req.method === "GET"
+          ? "Backend temporarily unavailable. Automatic reconnect will continue."
+          : "Command outcome is unknown. Refresh and inspect the activity before repeating it.",
+        code: "UPSTREAM_TRANSIENT",
+      }, response.status);
+    }
 
     // Render may return HTML during cold starts or upstream failures.
     // Never label an arbitrary upstream response as JSON.
@@ -77,10 +85,7 @@ async function proxy(req: NextRequest, context: Context) {
     } catch {
       return json(
         {
-          detail:
-            "Render returned a non-JSON response (HTTP " +
-            response.status +
-            "). Open the Render /health endpoint, wait for the backend, and retry.",
+          detail: req.method === "GET" ? "Backend returned a non-JSON response. Reconnecting automatically." : "Command outcome is unknown. Refresh and inspect the activity before repeating it.",
           code: "UPSTREAM_NON_JSON",
         },
         502,
@@ -101,7 +106,7 @@ async function proxy(req: NextRequest, context: Context) {
   } catch {
     return json(
       {
-        detail: "Backend unavailable or waking up. Open the Render /health endpoint, check BACKEND_URL and Render logs, then retry.",
+        detail: req.method === "GET" ? "Backend unavailable or waking up. Reconnecting automatically." : "Command outcome is unknown. Refresh and inspect the activity before repeating it.",
         code: "BACKEND_UNAVAILABLE",
       },
       503,

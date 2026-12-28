@@ -1,0 +1,13 @@
+# AI log — Dumroo Problem 2
+
+This log records use of ChatGPT for project development and delivery, including things that did not work and corrective actions.
+
+| AI use | What went wrong / limitation | What was changed or rejected |
+|---|---|---|
+| Architecture, source code, tests, docs, UI and MCP workflow | Initial implementation used psycopg binary PostgreSQL driver; Windows Application Control blocked the native DLL even after successful installation. | Developer confirmed SQLite fallback worked; replaced PostgreSQL adapter with pg8000 pure Python, stored connection settings privately, and verified live Neon connection. No Windows security policy disabled. |
+| Cloud configuration and troubleshooting | First Vercel build ran invalid command `next run build`; incorrect deployment root also caused missing requirements.txt on a later Render deployment. | Configure `npm run build` and root frontend; configure Render root backend, then redeploy. |
+| Authentication debugging | Original hosted dashboard returned 401 and HTML instead of JSON. A PowerShell secure prompt also introduced invalid control characters into the Authorization header. The exact original upstream cause was not conclusively isolated. | Fresh hosting deployments; new private token; read token from local .env rather than the interactive prompt; verified authenticated /api/state returned Neon PostgreSQL, Groq configured=true and model. No secrets included in submission. |
+| Security logic and automated tests | AI assistance can propose incorrect or unverified results; original live database test had no disposable database URL and was skipped. | Deterministic independent validation and cryptographic checks are authoritative, not model judgments. Mock Groq and local MCP tests completed. Developer later reported all live dashboard features tested; rerun current source tests before freeze. |
+| Demo video and narration | Initial recorded demo was a local SQLite fallback workflow, not a live cloud recording. Simplified voice-over generation was interrupted, leaving two original narration segments in the final simplified cut. | Label the footage as local, include deployed links separately, retain only verified measured results; verify audio and video playback before submission. |
+
+AI generated substantial code and technical documentation, and assisted with test execution and deployment instructions. The developer configured and deployed the actual account services, replaced the blocked driver, tested the live UI, and reviewed the outputs. Groq contributes constrained public tool-choice justifications; deterministic tools schedule and validate work. No actual credentials, real personal records, or paid API calls are included.

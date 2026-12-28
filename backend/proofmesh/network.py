@@ -1,7 +1,8 @@
 """Single-process Neon/SQLite demo network. All mutations serialized by RLock.
 Operator controls and agent credentials are separate; agents sign their own messages.
 """
-import json, math, os, sqlite3, threading, time, uuid
+import json, math, os, sqlite3, threading, time, uuid, logging
+from .database import DatabaseUnavailable
 from pathlib import Path
 from . import crypto
 from .planning import validate_input, scout, solve, verify, Cancelled, NoSolution
@@ -139,14 +140,22 @@ class Network:
         if agent==attester or not crypto.valid(self._agent(attester)['public_key'],body,signature):raise NetworkError('Independent attestation required')
         self.db.execute('INSERT INTO receipts VALUES(?,?,?,?,?,?,?)',(body['id'],tid,agent,stage,jd(body),signature,jd(artifact)))
         self.db.execute('UPDATE agents SET verified_tasks=verified_tasks+1 WHERE id=?',(agent,));self._score(agent,8,'Independent proof of contribution accepted',tid);self._event('receipt',agent,tid,f'{stage} proof signed by {attester}',body)
+    def _reconcile_interrupted(self):
+        # Caller owns lock and transaction. Never restart an abandoned task.
+        for t in self.db.execute("SELECT id FROM tasks WHERE status='running'").fetchall():
+            if t['id'] not in self.workers:
+                self.db.execute("UPDATE tasks SET status='cancelled',error='Worker interrupted; submit a new task' WHERE id=?",(t['id'],))
+                self._event('control','supervisor',t['id'],'Interrupted task cancelled after storage recovery')
     def start(self,data=None,mode='normal'):
         d=validate_input(self.sample if data is None else data)
         if mode not in ('normal','bad_work'):raise NetworkError('Unknown task mode')
-        with self.lock,self.db:
-            if self._halted():raise NetworkError('Resume the network before submitting a task')
-            if self.db.execute("SELECT 1 FROM tasks WHERE status='running'").fetchone():raise NetworkError('A task is already running')
-            tid=uuid.uuid4().hex[:10];self.db.execute('INSERT INTO tasks VALUES(?,?,?,?,?,?,?,?,?,?)',(tid,d['name'],now(),'running',mode,jd(d),'[]','[]',None,None));self._event('task','operator',tid,'Scheduling task submitted',{'mode':mode,'dataset_hash':crypto.digest(d)})
-        worker=threading.Thread(target=self._run,args=(tid,d,mode),daemon=True);self.workers[tid]=worker;worker.start();return tid
+        with self.lock:
+            with self.db:
+                self._reconcile_interrupted()
+                if self._halted():raise NetworkError('Resume the network before submitting a task')
+                if self.db.execute("SELECT 1 FROM tasks WHERE status='running'").fetchone():raise NetworkError('A task is already running')
+                tid=uuid.uuid4().hex[:10];self.db.execute('INSERT INTO tasks VALUES(?,?,?,?,?,?,?,?,?,?)',(tid,d['name'],now(),'running',mode,jd(d),'[]','[]',None,None));self._event('task','operator',tid,'Scheduling task submitted',{'mode':mode,'dataset_hash':crypto.digest(d)})
+            worker=threading.Thread(target=self._run,args=(tid,d,mode),daemon=True);self.workers[tid]=worker;worker.start();return tid
     def _agent_tool(self,tid,aid,name,args,cancel=lambda:False):
         with self.lock:self._check_live(tid)
         result,meta=self.runtime.invoke(name,args,agent=aid,cancel=cancel)
@@ -190,6 +199,9 @@ class Network:
                 result={'plan':plan,'verification':verdict,'planner':planner,'researcher':researcher,'verifier':verifier,'dataset_hash':crypto.digest(data)}
                 self.db.execute("UPDATE tasks SET status='verified',result=? WHERE id=?",(jd(result),tid));self._step(tid,'complete','supervisor','Verified schedule published; contribution receipts issued',{'assignments':verdict['scheduled'],'checks':verdict['checks']})
                 self._deliver(self._make(verifier,planner,tid,'review',{'rating':5,'note':'Schedule passed independent source checks'}))
+        except DatabaseUnavailable:
+            # Do not publish partial results or replay commands after an ambiguous commit.
+            logging.getLogger(__name__).warning('Worker interrupted by storage outage; next state request reconciles task')
         except (Cancelled,NoSolution,NetworkError) as e:
             with self.lock,self.db:
                 if self._task(tid)['status']=='running':self.db.execute('UPDATE tasks SET status=?,error=? WHERE id=?',('cancelled' if isinstance(e,Cancelled) else 'failed',str(e),tid));self._event('task','supervisor',tid,str(e))
@@ -251,7 +263,8 @@ class Network:
                 prev=r['hash']
             return True
     def snapshot(self):
-        with self.lock:
+        with self.lock,self.db:
+            self._reconcile_interrupted()
             agents=[self._public(a) for a in self.db.execute("SELECT * FROM agents WHERE id!='supervisor' ORDER BY adversarial,CASE id WHEN 'scout' THEN 0 WHEN 'architect' THEN 1 WHEN 'guardian' THEN 2 WHEN 'relay' THEN 3 ELSE 4 END,id")];tasks=[self._task_public(t) for t in self.db.execute('SELECT * FROM tasks ORDER BY created DESC LIMIT 20')];incidents=[dict(r) for r in self.db.execute('SELECT * FROM incidents ORDER BY created DESC LIMIT 100')];events=[{**dict(e),'detail':jl(e['detail'])} for e in self.db.execute('SELECT * FROM events ORDER BY id DESC LIMIT 150')];receipts=[{**dict(r),'body':jl(r['body']),'artifact':jl(r['artifact']),'public_key':self._agent(jl(r['body'])['attester'])['public_key'],'integrity':crypto.valid(self._agent(jl(r['body'])['attester'])['public_key'],jl(r['body']),r['signature']) and crypto.digest(jl(r['artifact']))==jl(r['body'])['artifact_hash']} for r in self.db.execute('SELECT * FROM receipts ORDER BY id DESC LIMIT 100')]
             return {'agents':agents,'tasks':tasks,'incidents':incidents,'events':events,'receipts':receipts,'halted':self._halted(),'audit_valid':self.audit_valid(),'stats':{'agents':len([a for a in agents if not a['adversarial'] and a['enabled']]),'verified_tasks':self.db.execute("SELECT COUNT(*) FROM tasks WHERE status='verified'").fetchone()[0],'blocked':self.db.execute('SELECT COUNT(*) FROM incidents WHERE blocked=1').fetchone()[0],'receipts':self.db.execute('SELECT COUNT(*) FROM receipts').fetchone()[0]},'sample':self.sample,'database':self.database_kind,'groq_configured':self.runtime.configured,'model':self.runtime.model}
     def wait(self,tid,timeout=10):
